@@ -18,7 +18,7 @@
     --hh-closed-color: #22ccff;
     --hh-open-color: #cc66ff;
     --text: #e0e0ff;
-    --text-dim: #6a6a8e;
+    --text-dim: #a3a3c8;
     --step-off: #1e1e3a;
     --step-hover: #2a2a4e;
     --led-off: #1a1a1a;
@@ -27,13 +27,13 @@
     --ch-bg: #f4f0eb;
     --ch-panel: #fffdf9;
     --ch-border: #d9d0c4;
-    --ch-accent: #b07d62;
+    --ch-accent: #96603f;
     --ch-accent-soft: #d4a888;
     --ch-text: #4a3f36;
-    --ch-text-dim: #a89a8c;
-    --ch-rose: #d4889a;
-    --ch-lavender: #9b8ec4;
-    --ch-sage: #8bb09a;
+    --ch-text-dim: #6e6053;
+    --ch-rose: #a8506a;
+    --ch-lavender: #6f60a8;
+    --ch-sage: #4c7a5f;
     --ch-step-off: #ede8e2;
     --ch-step-hover: #e4ddd5;
     --ch-note-active: #c9956e;
@@ -43,11 +43,11 @@
     --hr-bg: #1a0a2e;
     --hr-panel: #2a1248;
     --hr-border: #5a2d8a;
-    --hr-accent: #c840ff;
+    --hr-accent: #d05cff;
     --hr-accent-soft: #a855f7;
     --hr-accent-dim: #7c3aed;
     --hr-text: #e8d5ff;
-    --hr-text-dim: #9878bb;
+    --hr-text-dim: #bda3da;
     --hr-hot: #ff40aa;
     --hr-yellow: #ffe156;
     --hr-cyan: #40ffd5;
@@ -58,13 +58,13 @@
     /* Kev's Revenge palette */
     --kr-bg: #0a0000;
     --kr-panel: #0e0000;
-    --kr-border: #3a0000;
-    --kr-accent: #ff1a1a;
+    --kr-border: #7a2020;
+    --kr-accent: #ff3b3b;
     --kr-accent-dim: #991111;
     --kr-text: #ff9999;
-    --kr-text-dim: #662222;
-    --kr-step-off: #120000;
-    --kr-step-hover: #220808;
+    --kr-text-dim: #d98080;
+    --kr-step-off: #2e0c0c;
+    --kr-step-hover: #4a1616;
     --kr-active: #cc0000;
     --kr-clean: #ff4444;
     --kr-dirty: #ff2200;
@@ -166,7 +166,7 @@
     gap: 6px;
   }
   .control-group label {
-    font-size: 7px;
+    font-size: 9px;
     color: var(--text-dim);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -179,7 +179,7 @@
 
   .btn {
     font-family: 'Press Start 2P', monospace;
-    font-size: 8px;
+    font-size: 9px;
     padding: 8px 12px;
     border: 3px solid;
     cursor: pointer;
@@ -201,14 +201,14 @@
   .bank-btns { display: flex; gap: 4px; align-items: center; }
   .bank-btns .bank-label {
     font-family: 'Press Start 2P', monospace;
-    font-size: 6px;
+    font-size: 8px;
     color: var(--text-dim);
     margin-right: 2px;
     text-transform: uppercase;
   }
   .bank-btn {
     font-family: 'Press Start 2P', monospace;
-    font-size: 7px;
+    font-size: 9px;
     padding: 5px 8px;
     border: 3px solid;
     cursor: pointer;
@@ -231,7 +231,7 @@
   .btn.rec-btn {
     background: #331111;
     border-color: #cc3333 #661111 #661111 #cc3333;
-    color: #cc3333;
+    color: #ff7070;
     letter-spacing: 1px;
   }
   .btn.rec-btn:hover { background: #441515; }
@@ -250,7 +250,7 @@
     background: #003322;
     border-color: var(--accent) #005533 #005533 var(--accent);
     color: var(--accent);
-    font-size: 10px;
+    font-size: 11px;
     padding: 8px 18px;
     text-shadow: 0 0 6px var(--accent);
   }
@@ -265,7 +265,7 @@
     background: #331111;
     border-color: var(--kick-color) #552222 #552222 var(--kick-color);
     color: var(--kick-color);
-    font-size: 10px;
+    font-size: 11px;
     padding: 8px 14px;
   }
 
@@ -301,7 +301,7 @@
 
   .machine select {
     font-family: 'Press Start 2P', monospace;
-    font-size: 8px;
+    font-size: 9px;
     padding: 8px 10px;
     background: var(--step-off);
     color: var(--text);
@@ -333,14 +333,14 @@
     gap: 8px;
   }
   .channel-name {
-    font-size: 8px;
+    font-size: 9px;
     letter-spacing: 1px;
     min-width: 70px;
   }
 
   .dist-toggle {
     font-family: 'Press Start 2P', monospace;
-    font-size: 6px;
+    font-size: 8px;
     padding: 3px 6px;
     border: 2px solid;
     cursor: pointer;
@@ -363,7 +363,7 @@
     gap: 6px;
   }
   .vol-label {
-    font-size: 5px;
+    font-size: 8px;
     color: var(--text-dim);
   }
 
@@ -397,7 +397,7 @@
   }
 
   .vol-val {
-    font-size: 6px;
+    font-size: 8px;
     color: var(--text-dim);
     min-width: 22px;
     text-align: right;
@@ -455,7 +455,7 @@
     flex: 1;
     max-width: 44px;
     text-align: center;
-    font-size: 5px;
+    font-size: 8px;
     color: var(--text-dim);
   }
   .beat-marker.downbeat {
@@ -488,7 +488,7 @@
     justify-content: space-between;
     align-items: center;
     background: #161630;
-    font-size: 6px;
+    font-size: 8px;
     color: var(--text-dim);
   }
   .footer .pixel-art {
@@ -579,7 +579,7 @@
     gap: 5px;
   }
   .ch-ctrl-group .ch-label {
-    font-size: 10px;
+    font-size: 14px;
     font-style: italic;
     color: var(--ch-text-dim);
     letter-spacing: 0.5px;
@@ -757,7 +757,7 @@
   .ch-row-label {
     width: 42px;
     flex-shrink: 0;
-    font-size: 12px;
+    font-size: 14px;
     font-style: italic;
     color: var(--ch-text-dim);
     text-align: right;
@@ -803,7 +803,7 @@
     position: absolute;
     top: -1px;
     right: 1px;
-    font-size: 10px;
+    font-size: 11px;
     color: rgba(255,255,255,0.7);
     font-style: italic;
     font-family: 'Cormorant Garamond', serif;
@@ -824,7 +824,7 @@
     flex: 1;
     min-width: 0;
     text-align: center;
-    font-size: 9px;
+    font-size: 14px;
     font-style: italic;
     color: var(--ch-text-dim);
   }
@@ -855,7 +855,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 10px;
+    font-size: 14px;
     font-style: italic;
     color: var(--ch-text-dim);
     background: linear-gradient(180deg, #faf7f2, #f4f0ea);
@@ -938,7 +938,7 @@
     gap: 4px;
   }
   .hr-ctrl-group .hr-label {
-    font-size: 9px;
+    font-size: 11px;
     color: var(--hr-text-dim);
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -965,7 +965,7 @@
   .hr-bank-btns { display: flex; gap: 4px; align-items: center; }
   .hr-bank-btns .bank-label {
     font-family: 'Space Mono', monospace;
-    font-size: 9px; font-weight: 700;
+    font-size: 11px; font-weight: 700;
     color: var(--hr-text-dim, rgba(200,200,255,0.5));
     margin-right: 2px; text-transform: uppercase; letter-spacing: 0.5px;
   }
@@ -1033,7 +1033,7 @@
     flex: 1;
     min-width: 0;
     text-align: center;
-    font-size: 8px;
+    font-size: 11px;
     color: var(--hr-text-dim);
     letter-spacing: 0;
   }
@@ -1051,13 +1051,12 @@
   .hr-row-label {
     width: 56px;
     flex-shrink: 0;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     color: var(--hr-text-dim);
     text-align: right;
     padding-right: 10px;
     letter-spacing: 0.5px;
-    text-transform: uppercase;
   }
   .hr-row-label.active-chord {
     color: var(--hr-accent);
@@ -1105,6 +1104,7 @@
     box-shadow: 0 0 10px rgba(255, 225, 86, 0.3);
   }
 
+  .hr-ruler, .hr-playhead { margin-left: 56px; }
   .hr-playhead {
     display: flex;
     gap: 3px;
@@ -1127,7 +1127,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 9px;
+    font-size: 11px;
     color: var(--hr-text-dim);
     background: rgba(0,0,0,0.2);
     letter-spacing: 1px;
@@ -1205,14 +1205,14 @@
   }
 
   .kr-subtitle {
-    font-size: 10px;
+    font-size: 11px;
     color: var(--kr-text-dim);
     letter-spacing: 3px;
     text-transform: uppercase;
   }
 
   .kr-status {
-    font-size: 10px;
+    font-size: 11px;
     color: var(--kr-text-dim);
     background: rgba(255,0,0,0.05);
     padding: 4px 12px;
@@ -1236,7 +1236,7 @@
     gap: 4px;
   }
   .kr-ctrl-group .kr-clabel {
-    font-size: 9px;
+    font-size: 11px;
     color: var(--kr-text-dim);
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -1269,7 +1269,7 @@
   .kr-bank-btns { display: flex; gap: 4px; align-items: center; }
   .kr-bank-btns .bank-label {
     font-family: 'Share Tech Mono', monospace;
-    font-size: 9px; font-weight: 700;
+    font-size: 11px; font-weight: 700;
     color: var(--kr-text-dim, rgba(200,255,200,0.4));
     margin-right: 2px; text-transform: uppercase; letter-spacing: 1px;
   }
@@ -1344,7 +1344,7 @@
     flex: 1;
     min-width: 0;
     text-align: center;
-    font-size: 8px;
+    font-size: 11px;
     color: var(--kr-text-dim);
   }
   .kr-ruler-mark.downbeat {
@@ -1379,7 +1379,7 @@
     min-width: 0;
     height: 20px;
     background: var(--kr-step-off);
-    border: 1px solid rgba(60,0,0,0.8);
+    border: 1px solid #6a2222;
     cursor: pointer;
     transition: background 0.06s, transform 0.05s;
     position: relative;
@@ -1424,7 +1424,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 9px;
+    font-size: 11px;
     color: var(--kr-text-dim);
     background: rgba(0,0,0,0.5);
     letter-spacing: 1px;
@@ -1448,8 +1448,8 @@
 
   .aux-rack-label {
     font-family: 'Share Tech Mono', monospace;
-    font-size: 10px;
-    color: #444;
+    font-size: 11px;
+    color: #aaa;
     text-transform: uppercase;
     letter-spacing: 4px;
     text-align: center;
@@ -1498,11 +1498,11 @@
     background: linear-gradient(175deg, #5ecf8c 0%, #3aad6a 40%, #2d9458 100%);
     border: 3px solid #2a7a48;
   }
-  .pedal.pedal-slapback .pedal-brand { color: #1a4a2e; }
+  .pedal.pedal-slapback .pedal-brand { color: #0d2e1a; }
   .pedal.pedal-slapback .pedal-name { color: #0d2e1a; text-shadow: 0 1px 0 rgba(255,255,255,0.2); }
-  .pedal.pedal-slapback .pedal-desc { color: #1a5a35; }
-  .pedal.pedal-slapback .knob-label { color: #1a5a35; }
-  .pedal.pedal-slapback .knob-val { color: #1a4a2e; }
+  .pedal.pedal-slapback .pedal-desc { color: #0d2e1a; }
+  .pedal.pedal-slapback .knob-label { color: #0d2e1a; }
+  .pedal.pedal-slapback .knob-val { color: #0d2e1a; }
   .pedal.pedal-slapback .knob-outer { background: #f0f0e8; border-color: #bbb; }
   .pedal.pedal-slapback .knob-line { background: #2d9458; }
   .pedal.pedal-slapback .stomp-led { background: #00ff88; box-shadow: 0 0 12px #00ff88, 0 0 30px rgba(0,255,136,0.3); }
@@ -1513,11 +1513,11 @@
     background: linear-gradient(175deg, #f5d590 0%, #e8b44a 40%, #d49a30 100%);
     border: 3px solid #b07820;
   }
-  .pedal.pedal-psych .pedal-brand { color: #7a5010; }
+  .pedal.pedal-psych .pedal-brand { color: #4a3008; }
   .pedal.pedal-psych .pedal-name { color: #4a3008; text-shadow: 0 1px 0 rgba(255,255,255,0.3); }
-  .pedal.pedal-psych .pedal-desc { color: #8a6020; }
-  .pedal.pedal-psych .knob-label { color: #7a5518; }
-  .pedal.pedal-psych .knob-val { color: #6a4a10; }
+  .pedal.pedal-psych .pedal-desc { color: #4a3008; }
+  .pedal.pedal-psych .knob-label { color: #4a3008; }
+  .pedal.pedal-psych .knob-val { color: #4a3008; }
   .pedal.pedal-psych .knob-outer { background: #3a2a10; border-color: #2a1a08; }
   .pedal.pedal-psych .knob-line { background: #f5d590; }
   .pedal.pedal-psych .stomp-led { background: #ffaa22; box-shadow: 0 0 12px #ffaa22, 0 0 30px rgba(255,170,34,0.3); }
@@ -1528,11 +1528,11 @@
     background: linear-gradient(175deg, #4a2870 0%, #2e1550 40%, #1e0a38 100%);
     border: 3px solid #5a30a0;
   }
-  .pedal.pedal-dub .pedal-brand { color: #8855cc; }
+  .pedal.pedal-dub .pedal-brand { color: #c4a0f0; }
   .pedal.pedal-dub .pedal-name { color: #ddbbff; text-shadow: 0 0 10px rgba(200,64,255,0.4), 0 1px 0 rgba(0,0,0,0.3); }
-  .pedal.pedal-dub .pedal-desc { color: #7744aa; }
-  .pedal.pedal-dub .knob-label { color: #8866bb; }
-  .pedal.pedal-dub .knob-val { color: #9977cc; }
+  .pedal.pedal-dub .pedal-desc { color: #c4a0f0; }
+  .pedal.pedal-dub .knob-label { color: #c4a0f0; }
+  .pedal.pedal-dub .knob-val { color: #c4a0f0; }
   .pedal.pedal-dub .knob-outer { background: #ddd; border-color: #aaa; }
   .pedal.pedal-dub .knob-line { background: #5a30a0; }
   .pedal.pedal-dub .stomp-led { background: #c840ff; box-shadow: 0 0 12px #c840ff, 0 0 30px rgba(200,64,255,0.3); }
@@ -1546,7 +1546,7 @@
 
   .pedal-brand {
     font-family: 'Share Tech Mono', monospace;
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 3px;
     text-transform: uppercase;
     margin-bottom: 2px;
@@ -1561,7 +1561,7 @@
 
   .pedal-desc {
     font-family: 'Share Tech Mono', monospace;
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1px;
     margin-bottom: 0;
   }
@@ -1596,7 +1596,7 @@
 
   .knob-label {
     font-family: 'Share Tech Mono', monospace;
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
   }
@@ -1634,7 +1634,7 @@
 
   .knob-val {
     font-family: 'Share Tech Mono', monospace;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
   }
 
@@ -1692,7 +1692,7 @@
   /* On/Off buttons */
   .onoff-btn {
     font-family: 'Share Tech Mono', 'Press Start 2P', monospace;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     padding: 4px 10px;
     border: 2px solid;
@@ -1711,7 +1711,7 @@
   }
   .onoff-off {
     background: #331111;
-    color: #664444;
+    color: #e0a0a0;
     border-color: #553333 #220000 #220000 #553333;
   }
   .onoff-pending-off {
@@ -1748,25 +1748,185 @@
     font-family: 'Share Tech Mono', monospace;
   }
 
+  /* ========================================
+     TRANSPORT BAR (pinned)
+     ======================================== */
+  .transport {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    width: calc(100% + 20px);
+    margin: -20px -10px 0;
+    padding: 10px;
+    background: #12122a;
+    border-bottom: 4px solid var(--panel-border);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .transport-row {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+  .transport .control-row label {
+    font-size: 9px;
+    color: var(--text-dim);
+  }
+  .transport input[type="range"] { width: 110px; accent-color: var(--accent); }
+  .save-note {
+    margin-left: auto;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .key-hint {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-dim);
+    text-align: center;
+  }
+  .tabs, .pager { display: none; }
+
+  /* Grid cells are real buttons */
+  .step, .ch-cell, .hr-cell, .kr-cell { padding: 0; font: inherit; appearance: none; -webkit-appearance: none; border-radius: 0; touch-action: manipulation; }
+  .ch-cell { border-radius: 3px; }
+  button:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 1px;
+    box-shadow: 0 0 0 6px #0050d0;
+    z-index: 5;
+  }
+  .knob-outer:focus-within { outline: 3px solid #fff; outline-offset: 2px; }
+
+  .hr-vol-slider, .kr-vol-slider { margin: 8px 0; }
+
+  /* A bank waiting for the loop to come round */
+  .bank-queued { animation: onoff-blink 0.8s infinite; outline: 2px dashed currentColor; outline-offset: 1px; }
+
   @media (max-width: 700px) {
-    .channel-info { width: 100px; }
-    .beat-markers, .step-positions { margin-left: 110px; }
-    .title { font-size: 10px; }
-    .machine input[type="range"] { width: 55px; }
+    body { gap: 14px; }
+    .transport { gap: 6px; padding: 8px; }
+    .transport-row { gap: 6px; justify-content: space-between; }
+    .btn.play-btn, .btn.stop-btn, .btn.rec-btn { padding: 0 6px; min-height: 36px; font-size: 8px; letter-spacing: 0; }
+    .transport .control-row { gap: 4px; }
+    .transport .tempo-btn { width: 28px; height: 36px; }
+    .transport .tempo-display { width: 44px; min-width: 44px; font-size: 12px; }
+    .transport .control-group label, .save-note { display: none; }
+    .transport input[type="range"] { width: 100%; }
+    .master-vol { flex: 1 1 100%; }
+    .master-vol input { flex: 1; }
+    .key-hint { display: none; }
+
+    /* One instrument at a time */
+    .tabs { display: flex; width: 100%; gap: 4px; }
+    .tabs button {
+      flex: 1;
+      min-height: 38px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+      background: var(--step-off);
+      color: var(--text);
+      border: 2px solid var(--panel-border);
+      cursor: pointer;
+    }
+    .tabs button[aria-pressed="true"] { background: var(--accent); color: #000; border-color: var(--accent); }
+    body:not([data-tab="crunch"]) > .machine,
+    body:not([data-tab="chanter"]) > .chanter,
+    body:not([data-tab="harmonise"]) > .harmonise,
+    body:not([data-tab="kevs"]) > .kevs-revenge,
+    body:not([data-tab="fx"]) > .aux-rack { display: none; }
+
+    .title { font-size: 11px; }
     .controls { gap: 12px; }
-    .ch-cell { height: 15px; }
-    .ch-row-label { width: 34px; font-size: 10px; }
-    .ch-grid-wrap { padding: 12px 14px 16px; }
-    .hr-cell { height: 17px; }
-    .hr-row-label { width: 44px; font-size: 8px; }
-    .kr-cell { height: 16px; }
-    .kr-row-label { width: 34px; font-size: 9px; }
+    .bank-btn, .ch-bank-btn, .hr-bank-btn, .kr-bank-btn { min-width: 36px; min-height: 36px; }
+    .onoff-btn, .ch-btn, .hr-btn, .kr-btn, .ch-tone-btn { min-height: 36px; }
+    .machine .tempo-btn { width: 36px; height: 36px; }
+
+    /* Drums: controls above, steps wrapped over two lines */
+    .sequencer { padding: 12px 10px 16px; }
+    .beat-markers, .step-positions { display: none; }
+    .channel { flex-direction: column; align-items: stretch; gap: 6px; margin-bottom: 14px; }
+    .channel-info { width: 100%; flex-direction: row; justify-content: space-between; align-items: center; }
+    .dist-toggle { min-height: 28px; padding: 3px 10px; }
+    .machine input[type="range"] { width: 20vw; }
+    .steps { display: grid; grid-template-columns: repeat(var(--line-steps, 8), 1fr); gap: 4px; }
+    .step { max-width: none; aspect-ratio: auto; height: 34px; }
+    .step.beat { border-top-color: var(--accent); }
+    .step.current { outline: 2px solid var(--accent); }
+    .step.current::after { display: none; }
+
+    /* Melody, chords, bass: one page of steps at a time */
+    .pager { display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: 6px; margin-bottom: 10px; }
+    .pager button {
+      min-height: 36px;
+      font: inherit;
+      font-size: 13px;
+      color: inherit;
+      background: transparent;
+      border: 2px solid currentColor;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pager button[aria-pressed="true"] { background: currentColor; }
+    .pager button[aria-pressed="true"] span { filter: invert(1) grayscale(1) contrast(9); }
+    .pager button.playing { box-shadow: 0 0 0 3px var(--accent); }
+    [data-page="0"] [data-pg]:not([data-pg="0"]),
+    [data-page="1"] [data-pg]:not([data-pg="1"]),
+    [data-page="2"] [data-pg]:not([data-pg="2"]),
+    [data-page="3"] [data-pg]:not([data-pg="3"]),
+    [data-page="4"] [data-pg]:not([data-pg="4"]),
+    [data-page="5"] [data-pg]:not([data-pg="5"]) { display: none; }
+    .ch-controls, .hr-controls, .kr-controls { padding: 12px; gap: 12px; }
+    .ch-grid-wrap, .hr-grid-wrap, .kr-grid-wrap { padding: 12px 10px 16px; }
+    .ch-cell, .hr-cell, .kr-cell { height: 34px; }
+    .ch-row { margin-bottom: 2px; }
+    .ch-row-label, .hr-row-label, .kr-row-label { width: 38px; padding-right: 6px; font-size: 13px; }
+    .ch-ruler, .hr-ruler, .kr-ruler, .ch-playhead, .hr-playhead, .kr-playhead { margin-left: 38px; }
+
     .pedal-board { flex-direction: column; align-items: center; }
     .pedal { width: 100%; max-width: 280px; }
   }
 </style>
 </head>
-<body>
+<body data-tab="crunch">
+
+<!-- ================================
+     TRANSPORT
+     ================================ -->
+<div class="transport" role="region" aria-label="Transport">
+  <div class="transport-row">
+    <button class="btn play-btn" id="playBtn" onclick="togglePlay()">▶ PLAY</button>
+    <button class="btn stop-btn" id="stopBtn" onclick="stopSeq()">■ STOP</button>
+    <button class="btn rec-btn" id="recBtn" onclick="toggleRecord()">⬤ REC</button>
+    <div class="control-row control-group" style="flex-direction:row;">
+      <label for="tempoDisplay">BPM</label>
+      <button class="btn tempo-btn" onclick="changeTempo(-1)" aria-label="Slower">-</button>
+      <input type="text" inputmode="numeric" class="tempo-display" id="tempoDisplay" value="120" aria-label="Tempo in beats per minute"
+        onchange="setTempo(this.value)" onkeydown="if(event.key==='Enter'){this.blur()}"
+        onclick="this.select()" />
+      <button class="btn tempo-btn" onclick="changeTempo(1)" aria-label="Faster">+</button>
+    </div>
+    <div class="control-row control-group master-vol" style="flex-direction:row;">
+      <label for="masterVolSlider">VOLUME</label>
+      <input type="range" id="masterVolSlider" min="0" max="100" value="80" aria-label="Master volume" oninput="setMasterVol(this.value/100)" />
+    </div>
+    <span class="save-note" id="saveNote"></span>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="Instrument">
+    <button data-tab="crunch" onclick="setTab('crunch')">Drums</button>
+    <button data-tab="chanter" onclick="setTab('chanter')">Melody</button>
+    <button data-tab="harmonise" onclick="setTab('harmonise')">Chords</button>
+    <button data-tab="kevs" onclick="setTab('kevs')">Bass</button>
+    <button data-tab="fx" onclick="setTab('fx')">FX</button>
+  </div>
+</div>
 
 <!-- ================================
      CRUNCH DRUM MACHINE
@@ -1779,22 +1939,10 @@
 
   <div class="controls">
     <div style="display:flex;gap:10px;align-items:center;">
-      <button class="btn play-btn" id="playBtn" onclick="togglePlay()">▶ PLAY</button>
-      <button class="btn rec-btn" id="recBtn" onclick="toggleRecord()">⬤ REC</button>
       <button class="onoff-btn onoff-on" id="onoff-crunch" onclick="toggleInstrument('crunch')">ON</button>
     </div>
     <div class="control-group">
-      <label>Tempo (BPM)</label>
-      <div class="control-row">
-        <button class="btn tempo-btn" onclick="changeTempo(-1)">-</button>
-        <input type="text" class="tempo-display" id="tempoDisplay" value="120"
-          onchange="setTempo(this.value)" onkeydown="if(event.key==='Enter'){this.blur()}"
-          onclick="this.select()" />
-        <button class="btn tempo-btn" onclick="changeTempo(1)">+</button>
-      </div>
-    </div>
-    <div class="control-group">
-      <label>Time Signature</label>
+      <label for="timeSigSelect">Time Signature</label>
       <select id="timeSigSelect" onchange="changeTimeSig(this.value)">
         <option value="4/4">4/4</option>
         <option value="3/4">3/4</option>
@@ -1806,21 +1954,21 @@
     <div class="control-group">
       <label>Swing</label>
       <div class="control-row">
-        <button class="btn tempo-btn" onclick="changeSwing(-5)">-</button>
+        <button class="btn tempo-btn" onclick="changeSwing(-5)" aria-label="Less swing">-</button>
         <div class="swing-display" id="swingDisplay">0%</div>
-        <button class="btn tempo-btn" onclick="changeSwing(5)">+</button>
+        <button class="btn tempo-btn" onclick="changeSwing(5)" aria-label="More swing">+</button>
       </div>
     </div>
-    <button class="btn" onclick="clearAll()">CLEAR</button>
+    <button class="btn" onclick="clearInst('crunch')">CLEAR</button>
     <div class="bank-btns">
       <span class="bank-label">Bank</span>
-      <button class="bank-btn bank-active" id="crunchBank1" onclick="crunchSwitchBank(0)">1</button>
-      <button class="bank-btn" id="crunchBank2" onclick="crunchSwitchBank(1)">2</button>
-      <button class="bank-btn" id="crunchBank3" onclick="crunchSwitchBank(2)">3</button>
+      <button class="bank-btn bank-active" id="crunchBank1" onclick="switchBank('crunch',0)" aria-label="Bank 1">1</button>
+      <button class="bank-btn" id="crunchBank2" onclick="switchBank('crunch',1)" aria-label="Bank 2">2</button>
+      <button class="bank-btn" id="crunchBank3" onclick="switchBank('crunch',2)" aria-label="Bank 3">3</button>
     </div>
     <div class="control-group">
       <label>Aux Send</label>
-      <select id="crunchAuxSelect" onchange="crunchAuxSend=this.value" style="font-family:'Press Start 2P',monospace;font-size:7px;padding:6px 8px;background:var(--step-off);color:var(--text);border:3px solid;border-color:#555 #222 #222 #555;cursor:pointer;appearance:none;-webkit-appearance:none;">
+      <select id="crunchAuxSelect" aria-label="Aux send" onchange="crunchAuxSend=this.value" style="font-family:'Press Start 2P',monospace;font-size:9px;padding:6px 8px;background:var(--step-off);color:var(--text);border:3px solid;border-color:#555 #222 #222 #555;cursor:pointer;appearance:none;-webkit-appearance:none;">
         <option value="none">OFF</option>
         <option value="slapback">SLAPBACK</option>
         <option value="psych">GROOVY PSYCH</option>
@@ -1831,7 +1979,7 @@
 
   <div class="sequencer">
     <div class="beat-markers" id="beatMarkers"></div>
-    <div id="grid"></div>
+    <div id="grid" role="group" aria-label="Drum steps"></div>
     <div class="step-positions" id="stepPositions"></div>
   </div>
 
@@ -1859,7 +2007,7 @@
   <div class="ch-controls">
     <div class="ch-ctrl-group">
       <span class="ch-label">Key</span>
-      <select class="ch-select" id="chKeySelect" onchange="chChangeKey(this.value)">
+      <select class="ch-select" id="chKeySelect" aria-label="Key" onchange="chChangeKey(this.value)">
         <option value="C">C</option><option value="C#">C♯</option>
         <option value="D">D</option><option value="D#">D♯</option>
         <option value="E">E</option><option value="F">F</option>
@@ -1871,7 +2019,7 @@
 
     <div class="ch-ctrl-group">
       <span class="ch-label">Scale</span>
-      <select class="ch-select" id="chScaleSelect" onchange="chChangeScale(this.value)">
+      <select class="ch-select" id="chScaleSelect" aria-label="Scale" onchange="chChangeScale(this.value)">
         <option value="Major">Major</option>
         <option value="Minor">Minor</option>
         <option value="Dorian">Dorian</option>
@@ -1894,22 +2042,22 @@
 
     <div class="ch-ctrl-group">
       <span class="ch-label">Volume</span>
-      <input type="range" class="ch-vol-slider" id="chVolumeSlider" min="0" max="100" value="70"
+      <input type="range" class="ch-vol-slider" id="chVolumeSlider" aria-label="Volume" min="0" max="100" value="70"
         oninput="chVol=this.value/100" />
     </div>
 
     <div class="ch-ctrl-group">
       <span class="ch-label">Octave</span>
       <div style="display:flex;gap:6px;align-items:center;">
-        <button class="ch-btn" onclick="chChangeOctave(-1)">−</button>
+        <button class="ch-btn" onclick="chChangeOctave(-1)" aria-label="Octave down">−</button>
         <span style="font-size:14px;font-style:italic;min-width:24px;text-align:center;line-height:32px;color:var(--ch-accent);font-weight:600;" id="chOctaveDisplay">4</span>
-        <button class="ch-btn" onclick="chChangeOctave(1)">+</button>
+        <button class="ch-btn" onclick="chChangeOctave(1)" aria-label="Octave up">+</button>
       </div>
     </div>
 
     <div class="ch-ctrl-group">
       <span class="ch-label">Aux Send</span>
-      <select class="ch-select" id="chAuxSelect" onchange="chAuxSend=this.value">
+      <select class="ch-select" id="chAuxSelect" aria-label="Aux send" onchange="chAuxSend=this.value;chUpdateAuxStatus()">
         <option value="none">Off</option>
         <option value="slapback">Slapback</option>
         <option value="psych">Groovy Psych</option>
@@ -1917,25 +2065,26 @@
       </select>
     </div>
 
-    <button class="ch-btn" onclick="chClear()" style="align-self:flex-end;">Clear</button>
+    <button class="ch-btn" onclick="clearInst('chanter')" style="align-self:flex-end;">Clear</button>
     <div class="ch-bank-btns" style="align-self:flex-end;">
       <span class="bank-label">Bank</span>
-      <button class="ch-bank-btn ch-bank-active" id="chBank1" onclick="chSwitchBank(0)">1</button>
-      <button class="ch-bank-btn" id="chBank2" onclick="chSwitchBank(1)">2</button>
-      <button class="ch-bank-btn" id="chBank3" onclick="chSwitchBank(2)">3</button>
+      <button class="ch-bank-btn ch-bank-active" id="chBank1" onclick="switchBank('chanter',0)" aria-label="Bank 1">1</button>
+      <button class="ch-bank-btn" id="chBank2" onclick="switchBank('chanter',1)" aria-label="Bank 2">2</button>
+      <button class="ch-bank-btn" id="chBank3" onclick="switchBank('chanter',2)" aria-label="Bank 3">3</button>
     </div>
     <button class="onoff-btn onoff-on" id="onoff-chanter" onclick="toggleInstrument('chanter')" style="align-self:flex-end;">ON</button>
   </div>
 
   <div class="ch-grid-wrap">
-    <div class="ch-ruler" id="chRuler"></div>
-    <div class="ch-grid" id="chGrid"></div>
-    <div class="ch-playhead" id="chPlayhead"></div>
+    <div class="pager" id="chPager" role="group" aria-label="Steps shown"></div>
+    <div class="ch-ruler" id="chRuler" aria-hidden="true"></div>
+    <div class="ch-grid" id="chGrid" role="group" aria-label="Melody steps"></div>
+    <div class="ch-playhead" id="chPlayhead" aria-hidden="true"></div>
   </div>
 
   <div class="ch-footer">
     <span>sequencer · one voice · key-aware · synced to Crunch</span>
-    <span id="chAuxStatus" style="opacity:0.5;">aux routed → (no destination)</span>
+    <span id="chAuxStatus">aux off</span>
   </div>
 </div>
 
@@ -1951,7 +2100,7 @@
   <div class="hr-controls">
     <div class="hr-ctrl-group">
       <span class="hr-label">Volume</span>
-      <input type="range" class="hr-vol-slider" id="hrVolumeSlider" min="0" max="100" value="60"
+      <input type="range" class="hr-vol-slider" id="hrVolumeSlider" aria-label="Volume" min="0" max="100" value="60"
         oninput="hrVol=this.value/100" />
     </div>
 
@@ -1966,24 +2115,24 @@
     <div class="hr-ctrl-group">
       <span class="hr-label">Octave</span>
       <div style="display:flex;gap:4px;align-items:center;">
-        <button class="hr-btn" onclick="hrChangeOctave(-1)">−</button>
+        <button class="hr-btn" onclick="hrChangeOctave(-1)" aria-label="Octave down">−</button>
         <span style="font-size:14px;font-weight:700;min-width:20px;text-align:center;color:var(--hr-accent);text-shadow:0 0 8px var(--hr-glow);" id="hrOctaveDisplay">3</span>
-        <button class="hr-btn" onclick="hrChangeOctave(1)">+</button>
+        <button class="hr-btn" onclick="hrChangeOctave(1)" aria-label="Octave up">+</button>
       </div>
     </div>
 
-    <button class="hr-btn" onclick="hrClear()">Clear</button>
+    <button class="hr-btn" onclick="clearInst('harmonise')">Clear</button>
     <div class="hr-bank-btns">
       <span class="bank-label">Bank</span>
-      <button class="hr-bank-btn hr-bank-active" id="hrBank1" onclick="hrSwitchBank(0)">1</button>
-      <button class="hr-bank-btn" id="hrBank2" onclick="hrSwitchBank(1)">2</button>
-      <button class="hr-bank-btn" id="hrBank3" onclick="hrSwitchBank(2)">3</button>
+      <button class="hr-bank-btn hr-bank-active" id="hrBank1" onclick="switchBank('harmonise',0)" aria-label="Bank 1">1</button>
+      <button class="hr-bank-btn" id="hrBank2" onclick="switchBank('harmonise',1)" aria-label="Bank 2">2</button>
+      <button class="hr-bank-btn" id="hrBank3" onclick="switchBank('harmonise',2)" aria-label="Bank 3">3</button>
     </div>
     <button class="onoff-btn onoff-on" id="onoff-harmonise" onclick="toggleInstrument('harmonise')">ON</button>
 
     <div class="hr-ctrl-group">
       <span class="hr-label">Aux Send</span>
-      <select id="hrAuxSelect" onchange="hrAuxSend=this.value" style="font-family:'Space Mono',monospace;font-size:10px;padding:5px 10px;border:2px solid var(--hr-border);background:var(--hr-step-off);color:var(--hr-text);cursor:pointer;appearance:none;-webkit-appearance:none;">
+      <select id="hrAuxSelect" aria-label="Aux send" onchange="hrAuxSend=this.value" style="font-family:'Space Mono',monospace;font-size:11px;padding:5px 10px;border:2px solid var(--hr-border);background:var(--hr-step-off);color:var(--hr-text);cursor:pointer;appearance:none;-webkit-appearance:none;">
         <option value="none">OFF</option>
         <option value="slapback">SLAPBACK</option>
         <option value="psych">GROOVY PSYCH</option>
@@ -1993,9 +2142,10 @@
   </div>
 
   <div class="hr-grid-wrap">
-    <div class="hr-ruler" id="hrRuler"></div>
-    <div id="hrGrid"></div>
-    <div class="hr-playhead" id="hrPlayhead"></div>
+    <div class="pager" id="hrPager" role="group" aria-label="Steps shown"></div>
+    <div class="hr-ruler" id="hrRuler" aria-hidden="true"></div>
+    <div id="hrGrid" role="group" aria-label="Chord steps"></div>
+    <div class="hr-playhead" id="hrPlayhead" aria-hidden="true"></div>
   </div>
 
   <div class="hr-footer">
@@ -2032,31 +2182,31 @@
 
     <div class="kr-ctrl-group">
       <span class="kr-clabel">Volume</span>
-      <input type="range" class="kr-vol-slider" id="krVolumeSlider" min="0" max="100" value="70"
+      <input type="range" class="kr-vol-slider" id="krVolumeSlider" aria-label="Volume" min="0" max="100" value="70"
         oninput="krVol=this.value/100" />
     </div>
 
     <div class="kr-ctrl-group">
       <span class="kr-clabel">Octave</span>
       <div style="display:flex;gap:4px;align-items:center;">
-        <button class="kr-btn" onclick="krChangeOctave(-1)">−</button>
+        <button class="kr-btn" onclick="krChangeOctave(-1)" aria-label="Octave down">−</button>
         <span style="font-size:14px;font-weight:700;min-width:20px;text-align:center;color:var(--kr-accent);text-shadow:0 0 8px var(--kr-glow);" id="krOctaveDisplay">2</span>
-        <button class="kr-btn" onclick="krChangeOctave(1)">+</button>
+        <button class="kr-btn" onclick="krChangeOctave(1)" aria-label="Octave up">+</button>
       </div>
     </div>
 
-    <button class="kr-btn" onclick="krClear()">Clear</button>
+    <button class="kr-btn" onclick="clearInst('kevs')">Clear</button>
     <div class="kr-bank-btns">
       <span class="bank-label">Bank</span>
-      <button class="kr-bank-btn kr-bank-active" id="krBank1" onclick="krSwitchBank(0)">1</button>
-      <button class="kr-bank-btn" id="krBank2" onclick="krSwitchBank(1)">2</button>
-      <button class="kr-bank-btn" id="krBank3" onclick="krSwitchBank(2)">3</button>
+      <button class="kr-bank-btn kr-bank-active" id="krBank1" onclick="switchBank('kevs',0)" aria-label="Bank 1">1</button>
+      <button class="kr-bank-btn" id="krBank2" onclick="switchBank('kevs',1)" aria-label="Bank 2">2</button>
+      <button class="kr-bank-btn" id="krBank3" onclick="switchBank('kevs',2)" aria-label="Bank 3">3</button>
     </div>
     <button class="onoff-btn onoff-on" id="onoff-kevs" onclick="toggleInstrument('kevs')">ON</button>
 
     <div class="kr-ctrl-group">
       <span class="kr-clabel">Aux Send</span>
-      <select id="krAuxSelect" onchange="krAuxSend=this.value" style="font-family:'Share Tech Mono',monospace;font-size:10px;padding:5px 10px;border:2px solid var(--kr-border);background:var(--kr-step-off);color:var(--kr-text);cursor:pointer;appearance:none;-webkit-appearance:none;">
+      <select id="krAuxSelect" aria-label="Aux send" onchange="krAuxSend=this.value" style="font-family:'Share Tech Mono',monospace;font-size:11px;padding:5px 10px;border:2px solid var(--kr-border);background:var(--kr-step-off);color:var(--kr-text);cursor:pointer;appearance:none;-webkit-appearance:none;">
         <option value="none">OFF</option>
         <option value="slapback">SLAPBACK</option>
         <option value="psych">GROOVY PSYCH</option>
@@ -2066,9 +2216,10 @@
   </div>
 
   <div class="kr-grid-wrap">
-    <div class="kr-ruler" id="krRuler"></div>
-    <div id="krGrid"></div>
-    <div class="kr-playhead" id="krPlayhead"></div>
+    <div class="pager" id="krPager" role="group" aria-label="Steps shown"></div>
+    <div class="kr-ruler" id="krRuler" aria-hidden="true"></div>
+    <div id="krGrid" role="group" aria-label="Bass steps"></div>
+    <div class="kr-playhead" id="krPlayhead" aria-hidden="true"></div>
   </div>
 
   <div class="kr-footer">
@@ -2097,7 +2248,7 @@
           <div class="knob-label">WET</div>
           <div class="knob-outer" id="knobSlapWet">
             <div class="knob-line" id="knobLineSlapWet"></div>
-            <input type="range" min="0" max="100" value="50" oninput="auxKnobWet('slapback',this.value,'SlapWet')">
+            <input type="range" min="0" max="100" value="50" aria-label="Slapback wet level" oninput="auxKnobWet('slapback',this.value,'SlapWet')">
           </div>
           <div class="knob-val" id="auxValSlapback">50</div>
         </div>
@@ -2119,7 +2270,7 @@
           <div class="knob-label">WET</div>
           <div class="knob-outer" id="knobPsychWet">
             <div class="knob-line" id="knobLinePsychWet"></div>
-            <input type="range" min="0" max="100" value="40" oninput="auxKnobWet('psych',this.value,'PsychWet')">
+            <input type="range" min="0" max="100" value="40" aria-label="Groovy Psych wet level" oninput="auxKnobWet('psych',this.value,'PsychWet')">
           </div>
           <div class="knob-val" id="auxValPsych">40</div>
         </div>
@@ -2127,7 +2278,7 @@
           <div class="knob-label">FDBK</div>
           <div class="knob-outer" id="knobPsychFb">
             <div class="knob-line" id="knobLinePsychFb"></div>
-            <input type="range" min="0" max="85" value="45" oninput="auxKnobFb('psych',this.value,'PsychFb')">
+            <input type="range" min="0" max="85" value="45" aria-label="Groovy Psych feedback" oninput="auxKnobFb('psych',this.value,'PsychFb')">
           </div>
           <div class="knob-val" id="auxFbValPsych">45</div>
         </div>
@@ -2149,7 +2300,7 @@
           <div class="knob-label">WET</div>
           <div class="knob-outer" id="knobDubWet">
             <div class="knob-line" id="knobLineDubWet"></div>
-            <input type="range" min="0" max="100" value="45" oninput="auxKnobWet('dub',this.value,'DubWet')">
+            <input type="range" min="0" max="100" value="45" aria-label="Dub Time wet level" oninput="auxKnobWet('dub',this.value,'DubWet')">
           </div>
           <div class="knob-val" id="auxValDub">45</div>
         </div>
@@ -2157,7 +2308,7 @@
           <div class="knob-label">FDBK</div>
           <div class="knob-outer" id="knobDubFb">
             <div class="knob-line" id="knobLineDubFb"></div>
-            <input type="range" min="0" max="85" value="55" oninput="auxKnobFb('dub',this.value,'DubFb')">
+            <input type="range" min="0" max="85" value="55" aria-label="Dub Time feedback" oninput="auxKnobFb('dub',this.value,'DubFb')">
           </div>
           <div class="knob-val" id="auxFbValDub">55</div>
         </div>
@@ -2168,6 +2319,8 @@
 
   </div>
 </div>
+
+<p class="key-hint">Space: play / pause · Esc: stop · ↑ ↓: tempo · In a grid: arrow keys move, Enter switches a step on or off</p>
 
 <script>
 // ==================================================
@@ -2186,7 +2339,6 @@ let swing = 0;
 let timeSig = '4/4';
 let playing = false;
 let currentStep = -1;
-let intervalId = null;
 let audioCtx = null;
 
 // Instrument on/off: active = currently playing, pending = queued for next loop start
@@ -2202,37 +2354,19 @@ function toggleInstrument(inst) {
     case 'harmonise': hrPending = !hrPending; break;
     case 'kevs': krPending = !krPending; break;
   }
+  // Nothing to wait for unless the loop is running
+  if (!playing) applyPendingOnOff();
   updateOnOffButtons();
 }
 
-function syncActiveStates() {
+function applyPendingOnOff() {
+  if (crunchActive === crunchPending && chActive === chPending &&
+      hrActive === hrPending && krActive === krPending) return;
   crunchActive = crunchPending;
   chActive = chPending;
   hrActive = hrPending;
   krActive = krPending;
   updateOnOffButtons();
-
-  // Apply any pending bank switches at loop boundary
-  if (crunchPendingBank !== null) {
-    crunchSaveCurrentBank();
-    crunchApplyBank(crunchPendingBank);
-    crunchPendingBank = null;
-  }
-  if (chPendingBank !== null) {
-    chSaveCurrentBank();
-    chApplyBank(chPendingBank);
-    chPendingBank = null;
-  }
-  if (hrPendingBank !== null) {
-    hrSaveCurrentBank();
-    hrApplyBank(hrPendingBank);
-    hrPendingBank = null;
-  }
-  if (krPendingBank !== null) {
-    krSaveCurrentBank();
-    krApplyBank(krPendingBank);
-    krPendingBank = null;
-  }
 }
 
 function updateOnOffButtons() {
@@ -2245,6 +2379,8 @@ function updateOnOffButtons() {
   map.forEach(([id, pending, active]) => {
     const btn = document.getElementById('onoff-' + id);
     if (!btn) return;
+    btn.setAttribute('aria-pressed', pending);
+    btn.setAttribute('aria-label', 'Instrument on');
     if (pending && active) {
       btn.textContent = 'ON';
       btn.className = 'onoff-btn onoff-on';
@@ -2262,9 +2398,55 @@ function updateOnOffButtons() {
 }
 
 function getAudioCtx() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    buildMaster(audioCtx);
+  }
+  if (audioCtx.state !== 'running') audioCtx.resume();
   return audioCtx;
+}
+
+// ==================================================
+// MASTER OUTPUT
+// Every voice and effect goes through here:
+// headroom -> compressor -> soft clip (never exceeds full scale) -> volume
+// ==================================================
+let master = null;
+let masterVol = 0.8;
+
+function buildMaster(ctx) {
+  const input = ctx.createGain();
+  input.gain.value = 0.7;
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -9;
+  comp.knee.value = 6;
+  comp.ratio.value = 12;
+  comp.attack.value = 0.002;
+  comp.release.value = 0.12;
+  // A WaveShaper only sees -1..1, so scale down going in and draw the curve over -4..4
+  const range = 4;
+  const pre = ctx.createGain();
+  pre.gain.value = 1 / range;
+  const clip = ctx.createWaveShaper();
+  const curve = new Float32Array(8193);
+  for (let i = 0; i < curve.length; i++) {
+    const x = (i / (curve.length - 1) * 2 - 1) * range;
+    const a = Math.abs(x);
+    const knee = 0.75;
+    curve[i] = Math.sign(x) * (a <= knee ? a : knee + (0.97 - knee) * Math.tanh((a - knee) / (0.97 - knee)));
+  }
+  clip.curve = curve;
+  const meter = ctx.createAnalyser();
+  const volume = ctx.createGain();
+  volume.gain.value = masterVol;
+  input.connect(comp).connect(pre).connect(clip).connect(volume).connect(ctx.destination);
+  clip.connect(meter);
+  master = { input, volume, meter };
+}
+
+function setMasterVol(v) {
+  masterVol = v;
+  if (master) master.volume.gain.setTargetAtTime(v, audioCtx.currentTime, 0.01);
 }
 
 // ==================================================
@@ -2301,7 +2483,7 @@ function initAuxBuses() {
     const filt = ctx.createBiquadFilter();
     filt.type = 'lowpass';
     filt.frequency.value = 6000;
-    input.connect(delay).connect(filt).connect(wet).connect(ctx.destination);
+    input.connect(delay).connect(filt).connect(wet).connect(master.input);
     auxBuses.slapback = { input, wet, delay };
   }
 
@@ -2325,7 +2507,7 @@ function initAuxBuses() {
     filt2.type = 'highpass';
     filt2.frequency.value = 80;
     input.connect(delay);
-    delay.connect(filt).connect(filt2).connect(wet).connect(ctx.destination);
+    delay.connect(filt).connect(filt2).connect(wet).connect(master.input);
     delay.connect(filt).connect(feedback).connect(delay); // feedback loop
     auxBuses.psych = { input, wet, feedback, delay };
   }
@@ -2354,27 +2536,28 @@ function initAuxBuses() {
     lfo.connect(lfoGain).connect(delay.delayTime);
     lfo.start();
     input.connect(delay);
-    delay.connect(filt).connect(wet).connect(ctx.destination);
+    delay.connect(filt).connect(wet).connect(master.input);
     delay.connect(filt).connect(feedback).connect(delay);
     auxBuses.dub = { input, wet, feedback, delay, lfo, lfoGain };
 
-    // Random delay time jumps for experimental character
+    // Random delay time glides for experimental character
+    let lastTime = delay.delayTime.value, lastFreq = filt.frequency.value;
     setInterval(() => {
       if (!playing) return;
       const ctx2 = getAudioCtx();
+      const now = ctx2.currentTime;
       const newTime = 0.15 + Math.random() * 0.65;
-      delay.delayTime.linearRampToValueAtTime(newTime, ctx2.currentTime + 0.3);
-      // Occasionally shift the filter
-      filt.frequency.linearRampToValueAtTime(600 + Math.random() * 2000, ctx2.currentTime + 0.5);
+      const newFreq = 600 + Math.random() * 2000;
+      // A ramp starts from the previous event, so pin the current value first or it jumps
+      delay.delayTime.setValueAtTime(lastTime, now);
+      delay.delayTime.linearRampToValueAtTime(newTime, now + 0.3);
+      filt.frequency.setValueAtTime(lastFreq, now);
+      filt.frequency.linearRampToValueAtTime(newFreq, now + 0.5);
+      lastTime = newTime;
+      lastFreq = newFreq;
     }, 2000);
   }
 
-  // If recording is already in progress, connect aux wet outputs to record dest
-  if (recording && recordDest) {
-    Object.values(auxBuses).forEach(bus => {
-      if (bus.wet) bus.wet.connect(recordDest);
-    });
-  }
 }
 
 function getAuxInput(slotName) {
@@ -2429,34 +2612,42 @@ function auxFlash(slotName) {
   el._flashT = setTimeout(() => el.classList.remove('lit'), 200);
 }
 
-// Helper: connect a node to both destination and aux send (and recording if active)
-function connectWithAux(node, auxSlotName) {
+// Voices are scheduled slightly ahead; remember them so pausing can cancel the unheard ones
+let futureVoices = [];
+
+// Helper: send a voice to the master output and its aux effect
+function connectWithAux(node, auxSlotName, when) {
   const ctx = getAudioCtx();
-  node.connect(ctx.destination);
-  if (recording && recordDest) node.connect(recordDest);
+  node.connect(master.input);
+  futureVoices.push({ node, when });
   if (auxSlotName !== 'none') {
     initAuxBuses();
     const auxIn = getAuxInput(auxSlotName);
     if (auxIn) {
       node.connect(auxIn);
-      auxFlash(auxSlotName);
+      setTimeout(auxFlash, Math.max(0, (when - ctx.currentTime) * 1000), auxSlotName);
     }
   }
 }
 
 function getSteps() { return TIME_SIGS[timeSig].total; }
 
+// Patterns are stored with room for the longest bar, so changing time signature
+// only hides steps. Two-bar patterns keep each bar in its own block.
+const BAR_STRIDE = Math.max(...Object.values(TIME_SIGS).map(s => s.total));
+const INST_BARS = 2;
+function slot(step) {
+  const bar = getSteps();
+  return Math.floor(step / bar) * BAR_STRIDE + step % bar;
+}
+
+// Seconds. Swing makes the first step of each pair longer and the second shorter
+// by the same amount: off-beats land late, the tempo stays put. 100% = triplet feel.
 function getStepDuration(stepIndex) {
-  let baseMs;
-  if (timeSig === '7/8' || timeSig === '12/8') {
-    baseMs = (60000 / tempo) / 2;
-  } else {
-    baseMs = (60000 / tempo) / 4;
-  }
-  if (swing > 0 && stepIndex % 2 === 1) {
-    baseMs += baseMs * (swing / 100) * 0.6;
-  }
-  return baseMs;
+  const perBeat = (timeSig === '7/8' || timeSig === '12/8') ? 2 : 4;
+  const base = 60 / tempo / perBeat;
+  const shift = base * (swing / 100) / 3;
+  return stepIndex % 2 === 0 ? base + shift : base - shift;
 }
 
 // ==================================================
@@ -2464,67 +2655,36 @@ function getStepDuration(stepIndex) {
 // ==================================================
 const CHANNELS = ['kick', 'snare', 'hh-closed', 'hh-open'];
 const CHANNEL_LABELS = { 'kick': 'KICK', 'snare': 'SNARE', 'hh-closed': 'HH-CL', 'hh-open': 'HH-OP' };
+const CHANNEL_NAMES = { 'kick': 'Kick', 'snare': 'Snare', 'hh-closed': 'Closed hi-hat', 'hh-open': 'Open hi-hat' };
 
-let pattern = {};
+let pattern; // set by applyBank()
 let volumes = {};
 let distortions = {};
 
 CHANNELS.forEach(ch => {
-  pattern[ch] = new Array(16).fill(false);
   volumes[ch] = 0.8;
   distortions[ch] = false;
 });
 
-// Pattern banks for Crunch (3 banks)
-let crunchCurrentBank = 0;
-let crunchPendingBank = null; // queued bank switch
-let crunchBanks = [null, null, null]; // lazy: bank 0 is the live `pattern`
-
-function crunchSaveCurrentBank() {
-  const saved = {};
-  CHANNELS.forEach(ch => { saved[ch] = pattern[ch].slice(); });
-  crunchBanks[crunchCurrentBank] = saved;
-}
-
-function crunchApplyBank(bankIdx) {
-  crunchCurrentBank = bankIdx;
-  if (crunchBanks[bankIdx]) {
-    CHANNELS.forEach(ch => { pattern[ch] = crunchBanks[bankIdx][ch].slice(); });
-  } else {
-    CHANNELS.forEach(ch => { pattern[ch] = new Array(getSteps()).fill(false); });
+const curveCache = {};
+function makeShaper(ctx, name, fn) {
+  if (!curveCache[name]) {
+    const samples = 44100;
+    const curve = new Float32Array(samples);
+    for (let i = 0; i < samples; i++) curve[i] = fn((i * 2) / samples - 1);
+    curveCache[name] = curve;
   }
-  buildGrid();
-  updateStepHighlight();
-}
-
-function crunchSwitchBank(bankIdx) {
-  if (bankIdx === crunchCurrentBank && crunchPendingBank === null) return;
-  crunchSaveCurrentBank();
-  if (playing) {
-    crunchPendingBank = bankIdx;
-  } else {
-    crunchApplyBank(bankIdx);
-  }
-  document.querySelectorAll('.bank-btn').forEach((b, i) => {
-    const target = crunchPendingBank !== null ? crunchPendingBank : crunchCurrentBank;
-    b.classList.toggle('bank-active', i === target);
-  });
-}
-
-function createDistortion(ctx) {
   const ws = ctx.createWaveShaper();
-  const samples = 44100;
-  const curve = new Float32Array(samples);
-  for (let i = 0; i < samples; i++) {
-    const x = (i * 2) / samples - 1;
-    curve[i] = (Math.PI + 80) * x / (Math.PI + 80 * Math.abs(x));
-  }
-  ws.curve = curve;
+  ws.curve = curveCache[name];
   ws.oversample = '4x';
   return ws;
 }
 
-function playBitcrush(buffer, vol, dist) {
+function createDistortion(ctx) {
+  return makeShaper(ctx, 'drum', x => (Math.PI + 80) * x / (Math.PI + 80 * Math.abs(x)));
+}
+
+function playBitcrush(buffer, vol, dist, when) {
   const ctx = getAudioCtx();
   const src = ctx.createBufferSource();
   src.buffer = buffer;
@@ -2538,8 +2698,8 @@ function playBitcrush(buffer, vol, dist) {
   } else {
     src.connect(gain);
   }
-  connectWithAux(gain, crunchAuxSend);
-  src.start();
+  connectWithAux(gain, crunchAuxSend, when);
+  src.start(when);
 }
 
 function synthKick(ctx) {
@@ -2626,9 +2786,9 @@ function initBuffers() {
   buffers['hh-open'] = synthHHOpen(ctx);
 }
 
-function triggerSound(ch) {
+function triggerSound(ch, when) {
   if (!buffers[ch]) initBuffers();
-  playBitcrush(buffers[ch], volumes[ch], distortions[ch]);
+  playBitcrush(buffers[ch], volumes[ch], distortions[ch], when);
 }
 
 // ---- CRUNCH UI ----
@@ -2647,12 +2807,11 @@ function buildGrid() {
   }
 
   const grid = document.getElementById('grid');
+  grid._hadFocus = !!document.activeElement.dataset.step && grid.contains(document.activeElement);
   grid.innerHTML = '';
+  grid.style.setProperty('--line-steps', pageSplit(sigInfo)[0]);
+  const cells = [];
   CHANNELS.forEach(ch => {
-    const old = pattern[ch];
-    pattern[ch] = new Array(steps).fill(false);
-    for (let i = 0; i < Math.min(old.length, steps); i++) pattern[ch][i] = old[i];
-
     const row = document.createElement('div');
     row.className = 'channel'; row.dataset.ch = ch;
 
@@ -2665,7 +2824,13 @@ function buildGrid() {
     const distBtn = document.createElement('button');
     distBtn.className = 'dist-toggle' + (distortions[ch] ? ' on' : '');
     distBtn.textContent = 'DIST';
-    distBtn.onclick = () => { distortions[ch] = !distortions[ch]; distBtn.classList.toggle('on'); };
+    distBtn.setAttribute('aria-label', CHANNEL_LABELS[ch] + ' distortion');
+    distBtn.setAttribute('aria-pressed', distortions[ch]);
+    distBtn.onclick = () => {
+      distortions[ch] = !distortions[ch];
+      distBtn.classList.toggle('on', distortions[ch]);
+      distBtn.setAttribute('aria-pressed', distortions[ch]);
+    };
     top.appendChild(name); top.appendChild(distBtn);
 
     const volRow = document.createElement('div');
@@ -2675,6 +2840,7 @@ function buildGrid() {
     const slider = document.createElement('input');
     slider.type = 'range'; slider.min = '0'; slider.max = '100';
     slider.value = Math.round(volumes[ch] * 100);
+    slider.setAttribute('aria-label', CHANNEL_LABELS[ch] + ' volume');
     const volVal = document.createElement('span');
     volVal.className = 'vol-val'; volVal.textContent = slider.value;
     slider.oninput = () => { volumes[ch] = slider.value / 100; volVal.textContent = slider.value; };
@@ -2685,13 +2851,18 @@ function buildGrid() {
 
     const stepsDiv = document.createElement('div');
     stepsDiv.className = 'steps';
+    const rowCells = [];
     for (let s = 0; s < steps; s++) {
-      const step = document.createElement('div');
-      step.className = 'step' + (pattern[ch][s] ? ' active' : '');
-      step.dataset.step = s; step.dataset.ch = ch;
-      step.onclick = () => { pattern[ch][s] = !pattern[ch][s]; step.classList.toggle('active'); };
+      const step = document.createElement('button');
+      step.className = 'step' + (s % sigInfo.subdiv === 0 ? ' beat' : '');
+      step.dataset.step = s;
+      setCell(step, pattern[ch][s], 'active');
+      step.setAttribute('aria-label', `${CHANNEL_NAMES[ch]}, step ${s + 1}`);
+      step.onclick = () => { pattern[ch][s] = !pattern[ch][s]; setCell(step, pattern[ch][s], 'active'); };
       stepsDiv.appendChild(step);
+      rowCells.push(step);
     }
+    cells.push(rowCells);
     row.appendChild(stepsDiv);
     grid.appendChild(row);
   });
@@ -2702,16 +2873,15 @@ function buildGrid() {
     const d = document.createElement('div');
     d.className = 'step-pos'; sp.appendChild(d);
   }
+  setupGridNav(grid, cells);
 }
 
 function updateStepHighlight() {
-  const steps = getSteps();
-  document.querySelectorAll('.machine .step').forEach(s => s.classList.remove('current'));
-  document.querySelectorAll('.step-pos').forEach(s => s.classList.remove('current'));
-  if (currentStep >= 0 && currentStep < steps) {
+  document.querySelectorAll('.machine .current').forEach(s => s.classList.remove('current'));
+  if (currentStep >= 0) {
     document.querySelectorAll(`.machine .step[data-step="${currentStep}"]`).forEach(s => s.classList.add('current'));
-    const posEls = document.querySelectorAll('.step-pos');
-    if (posEls[currentStep]) posEls[currentStep].classList.add('current');
+    const pos = document.getElementById('stepPositions').children[currentStep];
+    if (pos) pos.classList.add('current');
   }
 }
 
@@ -2727,13 +2897,171 @@ function updateLed() {
 }
 
 // ==================================================
+// SHARED GRID UI
+// ==================================================
+function setCell(cell, on, cls) {
+  cell.classList.toggle(cls, on);
+  cell.setAttribute('aria-pressed', on);
+}
+
+// Arrow keys move between cells. Each grid is a single Tab stop.
+function setupGridNav(grid, cells) {
+  const prev = grid._pos || [0, 0];
+  const hadFocus = grid._hadFocus;
+  let r = Math.min(prev[0], cells.length - 1), s = Math.min(prev[1], cells[0].length - 1);
+  cells.forEach((row, ri) => row.forEach((c, si) => {
+    c.tabIndex = -1;
+    c.onfocus = () => {
+      cells[r][s].tabIndex = -1;
+      r = ri; s = si;
+      c.tabIndex = 0;
+      grid._pos = [r, s];
+    };
+  }));
+  cells[r][s].tabIndex = 0;
+  grid.onkeydown = e => {
+    const move = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.code];
+    if (!move || !e.target.dataset.step) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const target = cells[r + move[0]] && cells[r + move[0]][s + move[1]];
+    if (!target) return;
+    if (target.dataset.pg) setPage(+target.dataset.pg);
+    target.focus();
+  };
+  if (hadFocus) cells[r][s].focus({ preventScroll: true });
+  grid._hadFocus = false;
+}
+
+// Phones show up to 8 steps at a time, split on a beat: returns the step count of each page in a bar
+function pageSplit(sig) {
+  const size = Math.floor(8 / sig.subdiv) * sig.subdiv;
+  const pages = [];
+  for (let left = sig.total; left > 0; left -= size) pages.push(Math.min(size, left));
+  return pages;
+}
+
+let viewPage = 0;
+function setPage(p) {
+  viewPage = p;
+  Object.values(ROLLS).forEach(roll => {
+    document.getElementById(roll.p + 'Grid').parentElement.dataset.page = p;
+    [...document.getElementById(roll.p + 'Pager').children].forEach((b, i) => b.setAttribute('aria-pressed', i === p));
+  });
+}
+
+function setTab(tab) {
+  document.body.dataset.tab = tab;
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
+}
+
+// Melody, chords and bass share one grid: a pattern holds one row number per step, -1 = empty
+const ROLLS = {
+  chanter:   { p: 'ch', labels: () => chGetNoteLabels(), pattern: () => chPattern },
+  harmonise: { p: 'hr', labels: () => hrGetChords().map(c => c.name), pattern: () => hrPattern,
+               cellClass: row => ({ minor: 'minor-chord', dim: 'dim-chord', aug: 'dim-chord' })[hrGetChords()[row].quality] },
+  kevs:      { p: 'kr', labels: () => krGetNoteLabels(), pattern: () => krPattern },
+};
+
+function buildRoll(id) {
+  const roll = ROLLS[id];
+  const p = roll.p;
+  const el = name => document.getElementById(p + name);
+  const sig = TIME_SIGS[timeSig];
+  const steps = getInstSteps();
+  const labels = roll.labels();
+  const split = pageSplit(sig);
+  const pageOf = s => Math.floor(s / sig.total) * split.length + Math.floor(s % sig.total / split[0]);
+  const make = (tag, cls, parent, step) => {
+    const d = document.createElement(tag);
+    d.className = cls;
+    if (step !== undefined) { d.dataset.step = step; d.dataset.pg = pageOf(step); }
+    parent.appendChild(d);
+    return d;
+  };
+
+  const pager = el('Pager');
+  pager.innerHTML = '';
+  pager.style.setProperty('--cols', split.length === 3 ? 3 : 2);
+  for (let bar = 0; bar < INST_BARS; bar++) {
+    split.forEach((n, i) => {
+      const from = i * split[0] / sig.subdiv + 1;
+      const b = make('button', '', pager);
+      const page = bar * split.length + i;
+      const text = document.createElement('span');
+      const to = from + n / sig.subdiv - 1;
+      text.textContent = `Bar ${bar + 1}: ${from === to ? from : from + '–' + to}`;
+      b.appendChild(text);
+      b.onclick = () => setPage(page);
+    });
+  }
+
+  const ruler = el('Ruler');
+  const head = el('Playhead');
+  ruler.innerHTML = '';
+  head.innerHTML = '';
+  for (let s = 0; s < steps; s++) {
+    const barStep = s % sig.total;
+    const beat = barStep % sig.subdiv === 0;
+    make('div', `${p}-ruler-mark${beat ? ' downbeat' : ''}`, ruler, s).textContent = beat ? barStep / sig.subdiv + 1 : '\u00b7';
+    make('div', `${p}-ph-pip`, head, s);
+  }
+
+  const grid = el('Grid');
+  grid._hadFocus = grid.contains(document.activeElement);
+  grid.innerHTML = '';
+  roll.cells = [];
+  for (let r = labels.length - 1; r >= 0; r--) { // low notes at the bottom
+    const row = make('div', `${p}-row`, grid);
+    make('div', `${p}-row-label`, row).textContent = labels[r];
+    const holder = make('div', `${p}-cells`, row);
+    roll.cells[r] = [];
+    for (let s = 0; s < steps; s++) {
+      const cell = make('button', `${p}-cell`, holder, s);
+      cell.setAttribute('aria-label', `${labels[r]}, step ${s + 1}`);
+      cell.onclick = () => rollClick(roll, r, s);
+      roll.cells[r][s] = cell;
+      paintRollCell(roll, r, s);
+    }
+  }
+  setupGridNav(grid, roll.cells.slice().reverse());
+  setPage(Math.min(viewPage, INST_BARS * split.length - 1));
+}
+
+function paintRollCell(roll, r, s) {
+  const on = roll.pattern()[slot(s)] === r;
+  const cell = roll.cells[r][s];
+  setCell(cell, on, 'on');
+  const extra = roll.cellClass && roll.cellClass(r);
+  if (extra) cell.classList.toggle(extra, on);
+}
+
+function rollClick(roll, r, s) {
+  const pat = roll.pattern();
+  const old = pat[slot(s)];
+  pat[slot(s)] = old === r ? -1 : r; // one row per step
+  if (old >= 0) paintRollCell(roll, old, s);
+  paintRollCell(roll, r, s);
+}
+
+function rollPlayhead(id, step) {
+  const { p } = ROLLS[id];
+  const wrap = document.getElementById(p + 'Grid').parentElement;
+  wrap.querySelectorAll('.current-col, .current, .playing').forEach(c => c.classList.remove('current-col', 'current', 'playing'));
+  if (step < 0) return;
+  wrap.querySelectorAll(`.${p}-cell[data-step="${step}"]`).forEach(c => c.classList.add('current-col'));
+  const pip = document.getElementById(p + 'Playhead').children[step];
+  if (!pip) return;
+  pip.classList.add('current');
+  document.getElementById(p + 'Pager').children[pip.dataset.pg].classList.add('playing');
+}
+
+// ==================================================
 // CHANTER - MELODIC SEQUENCER
 // ==================================================
 
-const CH_NUM_ROWS = 8; // always 8 rows in the grid
-
 // Dynamic step count: 2 bars of the current drum pattern
-function getInstSteps() { return getSteps() * 2; }
+function getInstSteps() { return getSteps() * INST_BARS; }
 
 // All 12 chromatic note names and their C4-based frequencies
 const ALL_NOTES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
@@ -2781,51 +3109,16 @@ function chGetNoteLabels() {
   return labels;
 }
 
-let chPattern = Array.from({ length: CH_NUM_ROWS }, () => new Array(getInstSteps()).fill(false));
+let chPattern; // set by applyBank()
 let chTone = 'bell';
 let chVol = 0.7;
 let chOctave = 4;
 let chCurrentStep = -1;
 
-// Pattern banks for Chanter (3 banks)
-let chCurrentBank = 0;
-let chPendingBank = null;
-let chBanks = [null, null, null];
-
-function chSaveCurrentBank() {
-  chBanks[chCurrentBank] = chPattern.map(row => row.slice());
-}
-
-function chApplyBank(bankIdx) {
-  chCurrentBank = bankIdx;
-  if (chBanks[bankIdx]) {
-    chPattern = chBanks[bankIdx].map(row => row.slice());
-  } else {
-    chPattern = Array.from({ length: CH_NUM_ROWS }, () => new Array(getInstSteps()).fill(false));
-  }
-  chBuildGrid();
-  chUpdatePlayhead();
-}
-
-function chSwitchBank(bankIdx) {
-  if (bankIdx === chCurrentBank && chPendingBank === null) return;
-  chSaveCurrentBank();
-  if (playing) {
-    chPendingBank = bankIdx;
-  } else {
-    chApplyBank(bankIdx);
-  }
-  document.querySelectorAll('.ch-bank-btn').forEach((b, i) => {
-    const target = chPendingBank !== null ? chPendingBank : chCurrentBank;
-    b.classList.toggle('ch-bank-active', i === target);
-  });
-}
-
 // --- Chanter Synth Voices ---
-function chPlayNote(noteIndex) {
+function chPlayNote(noteIndex, now) {
   const ctx = getAudioCtx();
   const freq = chGetScaleFreqs()[noteIndex];
-  const now = ctx.currentTime;
   const out = ctx.createGain();
   out.gain.value = 1;
 
@@ -2833,7 +3126,7 @@ function chPlayNote(noteIndex) {
     const mod = ctx.createOscillator();
     const modGain = ctx.createGain();
     mod.frequency.value = freq * 3.5;
-    modGain.gain.value = freq * 2;
+    modGain.gain.setValueAtTime(freq * 2, now);
     modGain.gain.exponentialRampToValueAtTime(0.01, now + 0.8);
     const car = ctx.createOscillator();
     car.frequency.value = freq;
@@ -2888,87 +3181,19 @@ function chPlayNote(noteIndex) {
     noise.start(now); noise.stop(now + 0.7);
   }
 
-  connectWithAux(out, chAuxSend);
+  connectWithAux(out, chAuxSend, now);
 }
 
 // --- Chanter UI ---
-function chBuildGrid() {
-  const steps = getInstSteps();
-  // Resize patterns to match new step count, preserving data
-  for (let n = 0; n < CH_NUM_ROWS; n++) {
-    const old = chPattern[n];
-    chPattern[n] = new Array(steps).fill(false);
-    for (let i = 0; i < Math.min(old.length, steps); i++) chPattern[n][i] = old[i];
-  }
-  const ruler = document.getElementById('chRuler');
-  ruler.innerHTML = '';
-  const sigInfo = TIME_SIGS[timeSig];
-  for (let i = 0; i < steps; i++) {
-    const m = document.createElement('div');
-    m.className = 'ch-ruler-mark';
-    const drumStep = i % sigInfo.total;
-    if (drumStep % sigInfo.subdiv === 0) { m.classList.add('downbeat'); m.textContent = Math.floor(drumStep / sigInfo.subdiv) + 1; }
-    else { m.textContent = '\u00b7'; }
-    ruler.appendChild(m);
-  }
+function chBuildGrid() { buildRoll('chanter'); }
 
-  const grid = document.getElementById('chGrid');
-  grid.innerHTML = '';
-  const noteLabels = chGetNoteLabels();
-  for (let n = CH_NUM_ROWS - 1; n >= 0; n--) {
-    const row = document.createElement('div');
-    row.className = 'ch-row';
-    const label = document.createElement('div');
-    label.className = 'ch-row-label';
-    label.textContent = noteLabels[n];
-    label.dataset.note = n;
-    row.appendChild(label);
-
-    const cells = document.createElement('div');
-    cells.className = 'ch-cells';
-    for (let s = 0; s < getInstSteps(); s++) {
-      const cell = document.createElement('div');
-      cell.className = 'ch-cell';
-      cell.dataset.note = n; cell.dataset.step = s;
-      if (chPattern[n][s]) {
-        cell.classList.add('on');
-      }
-      cell.onclick = () => chCellClick(n, s, cell);
-      cells.appendChild(cell);
-    }
-    row.appendChild(cells);
-    grid.appendChild(row);
-  }
-
-  const ph = document.getElementById('chPlayhead');
-  ph.innerHTML = '';
-  for (let i = 0; i < getInstSteps(); i++) {
-    const pip = document.createElement('div');
-    pip.className = 'ch-ph-pip'; ph.appendChild(pip);
-  }
-}
-
-function chCellClick(note, step, cell) {
-  if (chPattern[note][step]) {
-    chPattern[note][step] = false;
-    cell.classList.remove('on');
-  } else {
-    // One voice: clear other notes on this step
-    for (let n = 0; n < CH_NUM_ROWS; n++) {
-      if (chPattern[n][step]) {
-        chPattern[n][step] = false;
-        const prev = document.querySelector(`.ch-cell[data-note="${n}"][data-step="${step}"]`);
-        if (prev) prev.classList.remove('on');
-      }
-    }
-    chPattern[note][step] = true;
-    cell.classList.add('on');
-  }
-}
 
 function chSetTone(t) {
   chTone = t;
-  document.querySelectorAll('.ch-tone-btn').forEach(b => b.classList.toggle('selected', b.dataset.tone === t));
+  document.querySelectorAll('.ch-tone-btn').forEach(b => {
+    b.classList.toggle('selected', b.dataset.tone === t);
+    b.setAttribute('aria-pressed', b.dataset.tone === t);
+  });
 }
 
 function chChangeKey(k) {
@@ -2990,19 +3215,11 @@ function chChangeOctave(delta) {
   document.getElementById('chOctaveDisplay').textContent = chOctave;
 }
 
-function chClear() {
-  chPattern = Array.from({ length: CH_NUM_ROWS }, () => new Array(getInstSteps()).fill(false));
-  document.querySelectorAll('.ch-cell').forEach(c => c.classList.remove('on'));
-}
 
-function chUpdatePlayhead() {
-  document.querySelectorAll('.ch-cell').forEach(c => c.classList.remove('current-col'));
-  document.querySelectorAll('.ch-ph-pip').forEach(p => p.classList.remove('current'));
-  if (chCurrentStep >= 0 && chCurrentStep < getInstSteps()) {
-    document.querySelectorAll(`.ch-cell[data-step="${chCurrentStep}"]`).forEach(c => c.classList.add('current-col'));
-    const pips = document.querySelectorAll('.ch-ph-pip');
-    if (pips[chCurrentStep]) pips[chCurrentStep].classList.add('current');
-  }
+function chUpdateAuxStatus() {
+  const sel = document.getElementById('chAuxSelect');
+  document.getElementById('chAuxStatus').textContent =
+    chAuxSend === 'none' ? 'aux off' : 'aux \u2192 ' + sel.options[sel.selectedIndex].text;
 }
 
 function chUpdateStatus() {
@@ -3015,18 +3232,6 @@ function chUpdateStatus() {
   }
 }
 
-function chTriggerStep(step) {
-  chCurrentStep = step % getInstSteps();
-  for (let n = 0; n < CH_NUM_ROWS; n++) {
-    if (chPattern[n][chCurrentStep]) {
-      chPlayNote(n);
-      break; // one voice
-    }
-  }
-  chUpdatePlayhead();
-  chUpdateStatus();
-}
-
 // ==================================================
 // HARMONISE - CHORD SEQUENCER
 // ==================================================
@@ -3036,7 +3241,10 @@ function chTriggerStep(step) {
 // Returns array of {name, quality, freqs} for 7 chords
 function hrGetChords() {
   const rootIdx = ALL_NOTES.indexOf(chKey);
-  const scaleIntervals = SCALES[chScale];
+  // Stacking every other note only makes real triads in a seven-note scale,
+  // so the shorter scales borrow chords from the scale they come from
+  const parent = { 'Pentatonic': 'Major', 'Blues': 'Minor' }[chScale] || chScale;
+  const scaleIntervals = SCALES[parent];
   // We need full 2-octave scale to build triads on each degree
   const extIntervals = [];
   for (let oct = 0; oct < 3; oct++) {
@@ -3089,47 +3297,13 @@ function hrGetChords() {
   return chords;
 }
 
-let hrPattern = new Array(getInstSteps()).fill(-1); // -1 = no chord, 0-6 = chord index
+let hrPattern; // set by applyBank()
 let hrVol = 0.6;
 let hrOctave = 3;
 let hrVoicing = 'close'; // 'close' or 'open'
 let hrCurrentStep = -1;
 
-// Pattern banks for Harmonise (3 banks)
-let hrCurrentBank = 0;
-let hrPendingBank = null;
-let hrBanks = [null, null, null];
-
-function hrSaveCurrentBank() {
-  hrBanks[hrCurrentBank] = hrPattern.slice();
-}
-
-function hrApplyBank(bankIdx) {
-  hrCurrentBank = bankIdx;
-  if (hrBanks[bankIdx]) {
-    hrPattern = hrBanks[bankIdx].slice();
-  } else {
-    hrPattern = new Array(getInstSteps()).fill(-1);
-  }
-  hrBuildGrid();
-  hrUpdatePlayhead();
-}
-
-function hrSwitchBank(bankIdx) {
-  if (bankIdx === hrCurrentBank && hrPendingBank === null) return;
-  hrSaveCurrentBank();
-  if (playing) {
-    hrPendingBank = bankIdx;
-  } else {
-    hrApplyBank(bankIdx);
-  }
-  document.querySelectorAll('.hr-bank-btn').forEach((b, i) => {
-    const target = hrPendingBank !== null ? hrPendingBank : hrCurrentBank;
-    b.classList.toggle('hr-bank-active', i === target);
-  });
-}
-
-function hrPlayChord(chordIndex) {
+function hrPlayChord(chordIndex, now) {
   const ctx = getAudioCtx();
   const chords = hrGetChords();
   if (chordIndex < 0 || chordIndex >= chords.length) return;
@@ -3138,12 +3312,11 @@ function hrPlayChord(chordIndex) {
   let freqs = chord.baseFreqs.map(f => f * mult);
 
   if (hrVoicing === 'open') {
-    freqs = [freqs[0], freqs[1] / 2, freqs[2]];
+    freqs = [freqs[0], freqs[1] * 2, freqs[2]]; // spread: root, fifth, third on top
   }
 
   const out = ctx.createGain();
   out.gain.value = 1;
-  const now = ctx.currentTime;
   freqs.forEach((freq, i) => {
     const osc1 = ctx.createOscillator();
     osc1.type = 'triangle';
@@ -3168,96 +3341,11 @@ function hrPlayChord(chordIndex) {
     osc1.stop(now + 0.8);
     osc2.stop(now + 0.4);
   });
-  connectWithAux(out, hrAuxSend);
+  connectWithAux(out, hrAuxSend, now);
 }
 
-function hrBuildGrid() {
-  const steps = getInstSteps();
-  // Resize pattern
-  const oldHr = hrPattern;
-  hrPattern = new Array(steps).fill(-1);
-  for (let i = 0; i < Math.min(oldHr.length, steps); i++) hrPattern[i] = oldHr[i];
+function hrBuildGrid() { buildRoll('harmonise'); }
 
-  const chords = hrGetChords();
-  const ruler = document.getElementById('hrRuler');
-  ruler.innerHTML = '';
-  const sigInfo = TIME_SIGS[timeSig];
-  ruler.style.marginLeft = '56px';
-  for (let i = 0; i < steps; i++) {
-    const m = document.createElement('div');
-    m.className = 'hr-ruler-mark';
-    const drumStep = i % sigInfo.total;
-    if (drumStep % sigInfo.subdiv === 0) {
-      m.classList.add('downbeat');
-      m.textContent = Math.floor(drumStep / sigInfo.subdiv) + 1;
-    } else {
-      m.textContent = '\u00b7';
-    }
-    ruler.appendChild(m);
-  }
-
-  // Grid: 7 chord rows (high degree at top)
-  const grid = document.getElementById('hrGrid');
-  grid.innerHTML = '';
-  for (let c = chords.length - 1; c >= 0; c--) {
-    const row = document.createElement('div');
-    row.className = 'hr-row';
-    const label = document.createElement('div');
-    label.className = 'hr-row-label';
-    label.textContent = chords[c].name;
-    label.dataset.chord = c;
-    row.appendChild(label);
-
-    const cells = document.createElement('div');
-    cells.className = 'hr-cells';
-    for (let s = 0; s < getInstSteps(); s++) {
-      const cell = document.createElement('div');
-      cell.className = 'hr-cell';
-      cell.dataset.chord = c;
-      cell.dataset.step = s;
-      if (hrPattern[s] === c) {
-        cell.classList.add('on');
-        const q = chords[c].quality;
-        if (q === 'minor') cell.classList.add('minor-chord');
-        else if (q === 'dim' || q === 'aug') cell.classList.add('dim-chord');
-      }
-      cell.onclick = () => hrCellClick(c, s, cell);
-      cells.appendChild(cell);
-    }
-    row.appendChild(cells);
-    grid.appendChild(row);
-  }
-
-  // Playhead
-  const ph = document.getElementById('hrPlayhead');
-  ph.innerHTML = '';
-  ph.style.marginLeft = '56px';
-  for (let i = 0; i < getInstSteps(); i++) {
-    const pip = document.createElement('div');
-    pip.className = 'hr-ph-pip';
-    ph.appendChild(pip);
-  }
-}
-
-function hrCellClick(chord, step, cell) {
-  const chords = hrGetChords();
-  if (hrPattern[step] === chord) {
-    // Toggle off
-    hrPattern[step] = -1;
-    cell.classList.remove('on', 'minor-chord', 'dim-chord');
-  } else {
-    // Clear previous chord on this step
-    if (hrPattern[step] >= 0) {
-      const prev = document.querySelector(`.hr-cell[data-chord="${hrPattern[step]}"][data-step="${step}"]`);
-      if (prev) prev.classList.remove('on', 'minor-chord', 'dim-chord');
-    }
-    hrPattern[step] = chord;
-    cell.classList.add('on');
-    const q = chords[chord].quality;
-    if (q === 'minor') cell.classList.add('minor-chord');
-    else if (q === 'dim' || q === 'aug') cell.classList.add('dim-chord');
-  }
-}
 
 function hrSetVoicing(v) {
   hrVoicing = v;
@@ -3265,6 +3353,9 @@ function hrSetVoicing(v) {
   document.getElementById('hrVoicingClose').style.color = v === 'close' ? '#000' : '';
   document.getElementById('hrVoicingOpen').style.background = v === 'open' ? 'var(--hr-accent)' : '';
   document.getElementById('hrVoicingOpen').style.color = v === 'open' ? '#000' : '';
+  document.getElementById('hrVoicingClose').setAttribute('aria-pressed', v === 'close');
+  document.getElementById('hrVoicingOpen').setAttribute('aria-pressed', v === 'open');
+  hrUpdateStatus();
 }
 
 function hrChangeOctave(delta) {
@@ -3272,46 +3363,21 @@ function hrChangeOctave(delta) {
   document.getElementById('hrOctaveDisplay').textContent = hrOctave;
 }
 
-function hrClear() {
-  hrPattern = new Array(getInstSteps()).fill(-1);
-  document.querySelectorAll('.hr-cell').forEach(c => c.classList.remove('on', 'minor-chord', 'dim-chord'));
-}
-
-function hrUpdatePlayhead() {
-  document.querySelectorAll('.hr-cell').forEach(c => c.classList.remove('current-col'));
-  document.querySelectorAll('.hr-ph-pip').forEach(p => p.classList.remove('current'));
-  if (hrCurrentStep >= 0 && hrCurrentStep < getInstSteps()) {
-    document.querySelectorAll(`.hr-cell[data-step="${hrCurrentStep}"]`).forEach(c => c.classList.add('current-col'));
-    const pips = document.querySelectorAll('.hr-ph-pip');
-    if (pips[hrCurrentStep]) pips[hrCurrentStep].classList.add('current');
-  }
-}
 
 function hrUpdateStatus() {
   const s = document.getElementById('hrStatus');
   const keyDisp = chKey.replace('#', '\u266f');
   if (playing) {
-    const chordName = hrPattern[hrCurrentStep] >= 0 ? hrGetChords()[hrPattern[hrCurrentStep]].name : '\u2014';
+    const chordName = hrPattern[slot(hrCurrentStep)] >= 0 ? hrGetChords()[hrPattern[slot(hrCurrentStep)]].name : '\u2014';
     s.textContent = `step ${hrCurrentStep + 1} \u00b7 ${chordName} \u00b7 ${keyDisp} ${chScale}`;
   } else {
     s.textContent = `chord sequencer \u00b7 ${keyDisp} ${chScale} \u00b7 ${hrVoicing} voicing`;
   }
 }
 
-function hrTriggerStep(step) {
-  hrCurrentStep = step % getInstSteps();
-  if (hrPattern[hrCurrentStep] >= 0) {
-    hrPlayChord(hrPattern[hrCurrentStep]);
-  }
-  hrUpdatePlayhead();
-  hrUpdateStatus();
-}
-
 // ==================================================
 // KEV'S REVENGE - BASS SEQUENCER
 // ==================================================
-
-const KR_NUM_ROWS = 8;
 
 function krGetScaleFreqs() {
   const rootIdx = ALL_NOTES.indexOf(chKey);
@@ -3332,51 +3398,16 @@ function krGetNoteLabels() {
   return labels;
 }
 
-let krPattern = Array.from({ length: KR_NUM_ROWS }, () => new Array(getInstSteps()).fill(false));
+let krPattern; // set by applyBank()
 let krVoice = 'clean';
 let krVol = 0.7;
 let krOctave = 2;
 let krCurrentStep = -1;
 
-// Pattern banks for Kev's Revenge (3 banks)
-let krCurrentBank = 0;
-let krPendingBank = null;
-let krBanks = [null, null, null];
-
-function krSaveCurrentBank() {
-  krBanks[krCurrentBank] = krPattern.map(row => row.slice());
-}
-
-function krApplyBank(bankIdx) {
-  krCurrentBank = bankIdx;
-  if (krBanks[bankIdx]) {
-    krPattern = krBanks[bankIdx].map(row => row.slice());
-  } else {
-    krPattern = Array.from({ length: KR_NUM_ROWS }, () => new Array(getInstSteps()).fill(false));
-  }
-  krBuildGrid();
-  krUpdatePlayhead();
-}
-
-function krSwitchBank(bankIdx) {
-  if (bankIdx === krCurrentBank && krPendingBank === null) return;
-  krSaveCurrentBank();
-  if (playing) {
-    krPendingBank = bankIdx;
-  } else {
-    krApplyBank(bankIdx);
-  }
-  document.querySelectorAll('.kr-bank-btn').forEach((b, i) => {
-    const target = krPendingBank !== null ? krPendingBank : krCurrentBank;
-    b.classList.toggle('kr-bank-active', i === target);
-  });
-}
-
 // --- Bass Synth Voices ---
-function krPlayNote(noteIndex) {
+function krPlayNote(noteIndex, now) {
   const ctx = getAudioCtx();
   const freq = krGetScaleFreqs()[noteIndex];
-  const now = ctx.currentTime;
   const out = ctx.createGain();
   out.gain.value = 1;
 
@@ -3452,15 +3483,7 @@ function krPlayNote(noteIndex) {
     filt.frequency.setValueAtTime(freq * 12, now);
     filt.frequency.exponentialRampToValueAtTime(freq * 1.5, now + 0.1);
     filt.Q.value = 10;
-    const ws = ctx.createWaveShaper();
-    const samples = 44100;
-    const curve = new Float32Array(samples);
-    for (let i = 0; i < samples; i++) {
-      const x = (i * 2) / samples - 1;
-      curve[i] = Math.tanh(x * 4);
-    }
-    ws.curve = curve;
-    ws.oversample = '4x';
+    const ws = makeShaper(ctx, 'filthy', x => Math.tanh(x * 4));
     const env = ctx.createGain();
     env.gain.setValueAtTime(0.001, now);
     env.gain.linearRampToValueAtTime(krVol * 0.35, now + 0.005);
@@ -3489,86 +3512,19 @@ function krPlayNote(noteIndex) {
     nSrc.start(now); nSrc.stop(now + 0.03);
   }
 
-  connectWithAux(out, krAuxSend);
+  connectWithAux(out, krAuxSend, now);
 }
 
 // --- Kev's Revenge UI ---
-function krBuildGrid() {
-  const steps = getInstSteps();
-  // Resize patterns
-  for (let n = 0; n < KR_NUM_ROWS; n++) {
-    const old = krPattern[n];
-    krPattern[n] = new Array(steps).fill(false);
-    for (let i = 0; i < Math.min(old.length, steps); i++) krPattern[n][i] = old[i];
-  }
-  const ruler = document.getElementById('krRuler');
-  ruler.innerHTML = '';
-  const sigInfo = TIME_SIGS[timeSig];
-  for (let i = 0; i < steps; i++) {
-    const m = document.createElement('div');
-    m.className = 'kr-ruler-mark';
-    const drumStep = i % sigInfo.total;
-    if (drumStep % sigInfo.subdiv === 0) { m.classList.add('downbeat'); m.textContent = Math.floor(drumStep / sigInfo.subdiv) + 1; }
-    else { m.textContent = '\u00b7'; }
-    ruler.appendChild(m);
-  }
+function krBuildGrid() { buildRoll('kevs'); }
 
-  const noteLabels = krGetNoteLabels();
-  const grid = document.getElementById('krGrid');
-  grid.innerHTML = '';
-  for (let n = KR_NUM_ROWS - 1; n >= 0; n--) {
-    const row = document.createElement('div');
-    row.className = 'kr-row';
-    const label = document.createElement('div');
-    label.className = 'kr-row-label';
-    label.textContent = noteLabels[n];
-    row.appendChild(label);
-
-    const cells = document.createElement('div');
-    cells.className = 'kr-cells';
-    for (let s = 0; s < getInstSteps(); s++) {
-      const cell = document.createElement('div');
-      cell.className = 'kr-cell';
-      cell.dataset.note = n; cell.dataset.step = s;
-      if (krPattern[n][s]) cell.classList.add('on');
-      cell.onclick = () => krCellClick(n, s, cell);
-      cells.appendChild(cell);
-    }
-    row.appendChild(cells);
-    grid.appendChild(row);
-  }
-
-  const ph = document.getElementById('krPlayhead');
-  ph.innerHTML = '';
-  for (let i = 0; i < getInstSteps(); i++) {
-    const pip = document.createElement('div');
-    pip.className = 'kr-ph-pip'; ph.appendChild(pip);
-  }
-}
-
-function krCellClick(note, step, cell) {
-  if (krPattern[note][step]) {
-    krPattern[note][step] = false;
-    cell.classList.remove('on');
-  } else {
-    // One voice per step
-    for (let n = 0; n < KR_NUM_ROWS; n++) {
-      if (krPattern[n][step]) {
-        krPattern[n][step] = false;
-        const prev = document.querySelector(`.kr-cell[data-note="${n}"][data-step="${step}"]`);
-        if (prev) prev.classList.remove('on');
-      }
-    }
-    krPattern[note][step] = true;
-    cell.classList.add('on');
-  }
-}
 
 function krSetVoice(v) {
   krVoice = v;
   ['clean','dirty','filthy'].forEach(id => {
     const btn = document.getElementById('krVoice' + id.charAt(0).toUpperCase() + id.slice(1));
     btn.classList.toggle('kr-selected', id === v);
+    btn.setAttribute('aria-pressed', id === v);
   });
 }
 
@@ -3577,20 +3533,6 @@ function krChangeOctave(delta) {
   document.getElementById('krOctaveDisplay').textContent = krOctave;
 }
 
-function krClear() {
-  krPattern = Array.from({ length: KR_NUM_ROWS }, () => new Array(getInstSteps()).fill(false));
-  document.querySelectorAll('.kr-cell').forEach(c => c.classList.remove('on'));
-}
-
-function krUpdatePlayhead() {
-  document.querySelectorAll('.kr-cell').forEach(c => c.classList.remove('current-col'));
-  document.querySelectorAll('.kr-ph-pip').forEach(p => p.classList.remove('current'));
-  if (krCurrentStep >= 0 && krCurrentStep < getInstSteps()) {
-    document.querySelectorAll(`.kr-cell[data-step="${krCurrentStep}"]`).forEach(c => c.classList.add('current-col'));
-    const pips = document.querySelectorAll('.kr-ph-pip');
-    if (pips[krCurrentStep]) pips[krCurrentStep].classList.add('current');
-  }
-}
 
 function krUpdateStatus() {
   const s = document.getElementById('krStatus');
@@ -3602,147 +3544,290 @@ function krUpdateStatus() {
   }
 }
 
-function krTriggerStep(step) {
-  krCurrentStep = step % getInstSteps();
-  for (let n = 0; n < KR_NUM_ROWS; n++) {
-    if (krPattern[n][krCurrentStep]) {
-      krPlayNote(n);
-      break; // one voice
-    }
-  }
-  krUpdatePlayhead();
-  krUpdateStatus();
+// ==================================================
+// PATTERN BANKS
+// The live pattern is the bank's own array, so edits need no copying back.
+// ==================================================
+const emptyRoll = () => new Array(BAR_STRIDE * INST_BARS).fill(-1);
+const BANKS = {
+  crunch: {
+    btn: '.bank-btn', on: 'bank-active', loop: () => getSteps(),
+    empty: () => Object.fromEntries(CHANNELS.map(ch => [ch, new Array(BAR_STRIDE).fill(false)])),
+    use: p => { pattern = p; }, redraw: () => { buildGrid(); updateStepHighlight(); },
+  },
+  chanter: {
+    btn: '.ch-bank-btn', on: 'ch-bank-active', loop: () => getInstSteps(), empty: emptyRoll,
+    use: p => { chPattern = p; }, redraw: () => { chBuildGrid(); rollPlayhead('chanter', chCurrentStep); },
+  },
+  harmonise: {
+    btn: '.hr-bank-btn', on: 'hr-bank-active', loop: () => getInstSteps(), empty: emptyRoll,
+    use: p => { hrPattern = p; }, redraw: () => { hrBuildGrid(); rollPlayhead('harmonise', hrCurrentStep); },
+  },
+  kevs: {
+    btn: '.kr-bank-btn', on: 'kr-bank-active', loop: () => getInstSteps(), empty: emptyRoll,
+    use: p => { krPattern = p; }, redraw: () => { krBuildGrid(); rollPlayhead('kevs', krCurrentStep); },
+  },
+};
+Object.values(BANKS).forEach(b => {
+  b.current = 0;
+  b.pending = null; // bank waiting for the end of the phrase
+  b.slots = [b.empty(), b.empty(), b.empty()];
+  b.use(b.slots[0]);
+});
+
+function applyBank(id, idx) {
+  const b = BANKS[id];
+  b.current = idx;
+  b.pending = null;
+  b.use(b.slots[idx]);
+  b.redraw();
+  updateBankButtons(id);
+  queueSave();
+}
+
+function switchBank(id, idx) {
+  const b = BANKS[id];
+  if (idx === b.current) b.pending = null; // cancels a queued switch
+  else if (playing) b.pending = idx;
+  else { applyBank(id, idx); return; }
+  updateBankButtons(id);
+}
+
+function updateBankButtons(id) {
+  const b = BANKS[id];
+  document.querySelectorAll(b.btn).forEach((btn, i) => {
+    btn.classList.toggle(b.on, i === b.current);
+    btn.classList.toggle('bank-queued', i === b.pending);
+    btn.setAttribute('aria-pressed', i === b.current);
+  });
+}
+
+function clearInst(id) {
+  const b = BANKS[id];
+  b.slots[b.current] = b.empty();
+  b.use(b.slots[b.current]);
+  b.redraw();
 }
 
 // ==================================================
 // MASTER TRANSPORT
+// A coarse timer queues notes a little ahead on the audio clock, so timing
+// does not depend on how busy the page is. The screen follows what is audible.
 // ==================================================
-let masterStep = -1;
+const LOOKAHEAD = 0.15;        // seconds
+const LOOKAHEAD_HIDDEN = 1.2;  // browsers slow timers in background tabs
+const TICK_MS = 25;
 
-function scheduleStep() {
-  const drumSteps = getSteps();
-  masterStep++;
-  currentStep = masterStep % drumSteps;
+let masterStep = -1;      // last step queued
+let audibleStep = -1;     // last step heard
+let nextStepTime = 0;
+let stepQueue = [];       // queued steps the screen has not shown yet
+let ticker = null;
 
-  // At start of each Crunch loop, sync pending on/off states
-  if (currentStep === 0) {
-    syncActiveStates();
+// Worker timers keep running at full rate in background tabs
+function startTicker() {
+  if (!ticker) {
+    try {
+      const src = `let t; onmessage = e => { clearInterval(t); if (e.data) t = setInterval(() => postMessage(0), ${TICK_MS}); };`;
+      const worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+      worker.onmessage = schedulerTick;
+      ticker = { start: () => worker.postMessage(1), stop: () => worker.postMessage(0) };
+    } catch (e) {
+      let t = null;
+      ticker = { start: () => { t = setInterval(schedulerTick, TICK_MS); }, stop: () => clearInterval(t) };
+    }
   }
+  ticker.start();
+}
 
-  // Trigger drums (if active)
+function schedulerTick() {
+  if (!playing) return;
+  const now = audioCtx.currentTime;
+  futureVoices = futureVoices.filter(v => v.when > now);
+  const until = now + (document.hidden ? LOOKAHEAD_HIDDEN : LOOKAHEAD);
+  while (nextStepTime < until) {
+    masterStep++;
+    applyQueuedChanges(masterStep);
+    // If the page froze for longer than the lookahead, skip missed notes but keep the beat
+    if (nextStepTime > now - 0.02) triggerStep(masterStep, Math.max(nextStepTime, now));
+    stepQueue.push({ step: masterStep, time: nextStepTime });
+    nextStepTime += getStepDuration(masterStep % getSteps());
+  }
+}
+
+// On/off changes land on the next bar; banks wait for the end of their own phrase
+function applyQueuedChanges(step) {
+  if (step % getSteps() === 0) applyPendingOnOff();
+  Object.keys(BANKS).forEach(id => {
+    const b = BANKS[id];
+    if (b.pending !== null && step % b.loop() === 0) applyBank(id, b.pending);
+  });
+}
+
+function triggerStep(step, when) {
   if (crunchActive) {
-    CHANNELS.forEach(ch => {
-      if (pattern[ch][currentStep]) triggerSound(ch);
-    });
+    CHANNELS.forEach(ch => { if (pattern[ch][step % getSteps()]) triggerSound(ch, when); });
   }
+  const s = slot(step % getInstSteps());
+  if (chActive && chPattern[s] >= 0) chPlayNote(chPattern[s], when);
+  if (hrActive && hrPattern[s] >= 0) hrPlayChord(hrPattern[s], when);
+  if (krActive && krPattern[s] >= 0) krPlayNote(krPattern[s], when);
+}
+
+// Move audibleStep up to the audio clock; true if it changed
+function catchUp() {
+  const before = audibleStep;
+  while (stepQueue.length && stepQueue[0].time <= audioCtx.currentTime) audibleStep = stepQueue.shift().step;
+  return audibleStep !== before;
+}
+
+function drawLoop() {
+  if (!playing) return;
+  if (catchUp()) drawPosition();
+  requestAnimationFrame(drawLoop);
+}
+
+function drawPosition() {
+  currentStep = audibleStep < 0 ? -1 : audibleStep % getSteps();
+  chCurrentStep = hrCurrentStep = krCurrentStep = audibleStep < 0 ? -1 : audibleStep % getInstSteps();
   updateStepHighlight();
+  Object.keys(ROLLS).forEach(id => rollPlayhead(id, chCurrentStep));
+  updateStatusText();
+}
+
+function updateStatusText() {
   updateLed();
+  chUpdateStatus(); hrUpdateStatus(); krUpdateStatus();
+}
 
-  // Trigger chanter (if active)
-  if (chActive) {
-    chTriggerStep(masterStep);
-  } else {
-    chCurrentStep = masterStep % getInstSteps();
-    chUpdatePlayhead();
-  }
-
-  // Trigger harmonise (if active)
-  if (hrActive) {
-    hrTriggerStep(masterStep);
-  } else {
-    hrCurrentStep = masterStep % getInstSteps();
-    hrUpdatePlayhead();
-  }
-
-  // Trigger bass (if active)
-  if (krActive) {
-    krTriggerStep(masterStep);
-  } else {
-    krCurrentStep = masterStep % getInstSteps();
-    krUpdatePlayhead();
-  }
-
+function togglePlay() {
   if (playing) {
-    const dur = getStepDuration(currentStep);
-    intervalId = setTimeout(scheduleStep, dur);
+    haltPlayback();
+    drawPosition();
+    return;
   }
+  if (recordTail) finishRecording();
+  const ctx = getAudioCtx();
+  if (!buffers.kick) initBuffers();
+  playing = true;
+  stepQueue = [];
+  masterStep = audibleStep; // carry on from where it paused
+  nextStepTime = ctx.currentTime + 0.05;
+  const btn = document.getElementById('playBtn');
+  btn.classList.add('active');
+  btn.textContent = '\u275a\u275a PAUSE';
+  startTicker();
+  schedulerTick();
+  drawLoop();
+}
+
+// Stop the clock and cancel notes that are queued but not yet heard
+function haltPlayback() {
+  if (!playing) return;
+  playing = false;
+  ticker.stop();
+  catchUp();
+  stepQueue = [];
+  const now = audioCtx.currentTime;
+  futureVoices.forEach(v => { if (v.when > now) v.node.disconnect(); });
+  futureVoices = [];
+  const btn = document.getElementById('playBtn');
+  btn.classList.remove('active');
+  btn.textContent = '\u25b6 PLAY';
+}
+
+function resetPosition() {
+  masterStep = -1;
+  audibleStep = -1;
+}
+
+function stopSeq() {
+  haltPlayback();
+  resetPosition();
+  applyQueuedChanges(0); // nothing to wait for any more
+  drawPosition();
+  if (recording && !recordTail) stopRecording();
 }
 
 // ==================================================
 // AUDIO RECORDING & EXPORT
 // ==================================================
 let recording = false;
+let recordTail = null; // timer while echoes ring out
 let mediaRecorder = null;
-let recordedChunks = [];
 let recordDest = null;
 
-function initRecordDest() {
-  if (recordDest) return;
-  const ctx = getAudioCtx();
-  recordDest = ctx.createMediaStreamDestination();
+function setRecButton(text, on) {
+  const btn = document.getElementById('recBtn');
+  btn.classList.toggle('recording', on);
+  btn.textContent = '\u2b24 ' + text;
 }
 
 function toggleRecord() {
-  if (recording) {
-    stopRecording();
-  } else {
-    startRecording();
-  }
+  if (recordTail) finishRecording();
+  else if (recording) stopRecording();
+  else startRecording();
 }
 
 function startRecording() {
-  if (!audioCtx) initBuffers();
+  if (!window.MediaRecorder) {
+    alert('This browser cannot record audio.');
+    return;
+  }
   const ctx = getAudioCtx();
-  initRecordDest();
-  recordedChunks = [];
-
-  // Connect aux bus wet outputs to recording destination
-  if (auxInited) {
-    Object.values(auxBuses).forEach(bus => {
-      if (bus.wet) bus.wet.connect(recordDest);
-    });
+  if (!recordDest) {
+    recordDest = ctx.createMediaStreamDestination();
+    master.volume.connect(recordDest);
   }
-
-  // Determine best supported format
-  const mimeTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
-  let mimeType = '';
-  for (const mt of mimeTypes) {
-    if (MediaRecorder.isTypeSupported(mt)) { mimeType = mt; break; }
-  }
-
-  const opts = mimeType ? { mimeType } : {};
-  mediaRecorder = new MediaRecorder(recordDest.stream, opts);
-  mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
-  mediaRecorder.onstop = () => exportRecording(mimeType);
+  const mimeType = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4']
+    .find(mt => MediaRecorder.isTypeSupported(mt)) || '';
+  const chunks = [];
+  mediaRecorder = new MediaRecorder(recordDest.stream, mimeType ? { mimeType, audioBitsPerSecond: 256000 } : {});
+  mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+  mediaRecorder.onstop = () => exportRecording(chunks, mimeType);
   mediaRecorder.start();
 
   recording = true;
-  document.getElementById('recBtn').classList.add('recording');
-  document.getElementById('recBtn').innerHTML = '⬤ STOP';
-
-  // Auto-start playback if not already playing
+  setRecButton('SAVE', true);
   if (!playing) togglePlay();
 }
 
+// Stop the music, then keep recording until the echoes have died away
 function stopRecording() {
-  if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-    mediaRecorder.stop();
-  }
-  // Disconnect aux bus wet outputs from recording destination
-  if (auxInited && recordDest) {
-    Object.values(auxBuses).forEach(bus => {
-      try { if (bus.wet) bus.wet.disconnect(recordDest); } catch (e) {}
-    });
-  }
-  recording = false;
-  document.getElementById('recBtn').classList.remove('recording');
-  document.getElementById('recBtn').innerHTML = '⬤ REC';
+  haltPlayback();
+  drawPosition();
+  setRecButton('SAVING', true);
+  const samples = new Float32Array(master.meter.fftSize);
+  const started = audioCtx.currentTime;
+  let lastLoud = started;
+  recordTail = setInterval(() => {
+    const now = audioCtx.currentTime;
+    master.meter.getFloatTimeDomainData(samples);
+    if (samples.some(v => Math.abs(v) > 0.001)) lastLoud = now;
+    // Longest effect delay is under a second, so a second of silence means it is over
+    if (now - lastLoud > 1 || now - started > 20) finishRecording();
+  }, 50);
 }
 
-function exportRecording(mimeType) {
-  if (recordedChunks.length === 0) return;
-  const blob = new Blob(recordedChunks, { type: mimeType || 'audio/webm' });
-  const ext = mimeType.includes('mp4') ? 'mp4' : mimeType.includes('ogg') ? 'ogg' : 'webm';
+function finishRecording() {
+  clearInterval(recordTail);
+  recordTail = null;
+  recording = false;
+  if (mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+  setRecButton('REC', false);
+}
+
+async function exportRecording(chunks, mimeType) {
+  if (chunks.length === 0) return;
+  let blob = new Blob(chunks, { type: mimeType || 'audio/webm' });
+  let ext = mimeType.includes('mp4') ? 'mp4' : mimeType.includes('ogg') ? 'ogg' : 'webm';
+  try {
+    const audio = await audioCtx.decodeAudioData(await blob.arrayBuffer());
+    blob = encodeWav(audio);
+    ext = 'wav';
+  } catch (e) {
+    console.warn('Could not convert to WAV, saving the original recording', e);
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -3753,46 +3838,26 @@ function exportRecording(mimeType) {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 
-function togglePlay() {
-  if (!audioCtx) initBuffers();
-  if (playing) {
-    playing = false;
-    clearTimeout(intervalId);
-    document.getElementById('playBtn').classList.remove('active');
-    document.getElementById('playBtn').innerHTML = '\u25b6 PLAY';
-    updateLed();
-    chUpdateStatus(); hrUpdateStatus(); krUpdateStatus();
-  } else {
-    playing = true;
-    masterStep = -1;
-    currentStep = -1;
-    chCurrentStep = -1;
-    hrCurrentStep = -1;
-    krCurrentStep = -1;
-    document.getElementById('playBtn').classList.add('active');
-    document.getElementById('playBtn').innerHTML = '\u275a\u275a PAUSE';
-    scheduleStep();
+// 16-bit PCM
+function encodeWav(audio) {
+  const channels = audio.numberOfChannels;
+  const bytes = audio.length * channels * 2;
+  const view = new DataView(new ArrayBuffer(44 + bytes));
+  const text = (at, s) => [...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
+  text(0, 'RIFF'); view.setUint32(4, 36 + bytes, true); text(8, 'WAVE');
+  text(12, 'fmt '); view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true); view.setUint16(22, channels, true);
+  view.setUint32(24, audio.sampleRate, true); view.setUint32(28, audio.sampleRate * channels * 2, true);
+  view.setUint16(32, channels * 2, true); view.setUint16(34, 16, true);
+  text(36, 'data'); view.setUint32(40, bytes, true);
+  const data = Array.from({ length: channels }, (_, c) => audio.getChannelData(c));
+  let at = 44;
+  for (let i = 0; i < audio.length; i++) {
+    for (let c = 0; c < channels; c++, at += 2) {
+      view.setInt16(at, Math.max(-1, Math.min(1, data[c][i])) * 32767, true);
+    }
   }
-}
-
-function stopSeq() {
-  if (recording) stopRecording();
-  playing = false;
-  clearTimeout(intervalId);
-  masterStep = -1;
-  currentStep = -1;
-  chCurrentStep = -1;
-  hrCurrentStep = -1;
-  krCurrentStep = -1;
-  // Immediately apply pending states when stopped
-  syncActiveStates();
-  document.getElementById('playBtn').classList.remove('active');
-  document.getElementById('playBtn').innerHTML = '\u25b6 PLAY';
-  updateStepHighlight();
-  updateLed();
-  chUpdatePlayhead(); chUpdateStatus();
-  hrUpdatePlayhead(); hrUpdateStatus();
-  krUpdatePlayhead(); krUpdateStatus();
+  return new Blob([view], { type: 'audio/wav' });
 }
 
 function changeTempo(delta) {
@@ -3814,52 +3879,174 @@ function changeSwing(delta) {
 
 function changeTimeSig(val) {
   const wasPlaying = playing;
-  if (wasPlaying) stopSeq();
+  if (wasPlaying) haltPlayback();
+  resetPosition();
   timeSig = val;
-  // Reset all pattern banks when time sig changes (step counts change)
-  crunchBanks = [null, null, null];
-  chBanks = [null, null, null];
-  hrBanks = [null, null, null];
-  krBanks = [null, null, null];
-  buildGrid();
-  chBuildGrid(); hrBuildGrid(); krBuildGrid();
-  updateLed(); chUpdateStatus(); hrUpdateStatus(); krUpdateStatus();
+  Object.keys(BANKS).forEach(id => BANKS[id].redraw());
+  drawPosition();
   if (wasPlaying) togglePlay();
 }
 
-function clearAll() {
-  CHANNELS.forEach(ch => { pattern[ch] = new Array(getSteps()).fill(false); });
-  document.querySelectorAll('.machine .step').forEach(s => s.classList.remove('active'));
-}
 
 // ---- KEYBOARD ----
 document.addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-  if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = e.target.tagName;
+  if (tag === 'SELECT' || (tag === 'INPUT' && e.target.type !== 'range')) return;
+  if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) togglePlay(); }
   if (e.code === 'Escape') stopSeq();
-  if (e.code === 'ArrowUp') changeTempo(1);
-  if (e.code === 'ArrowDown') changeTempo(-1);
+  if (tag === 'INPUT') return; // sliders use the arrow keys themselves
+  if (e.code === 'ArrowUp') { e.preventDefault(); changeTempo(1); }
+  if (e.code === 'ArrowDown') { e.preventDefault(); changeTempo(-1); }
+});
+// Firefox clicks a focused button on Space release; Space is play / pause here
+document.addEventListener('keyup', e => {
+  if (e.code === 'Space' && e.target.tagName === 'BUTTON') e.preventDefault();
 });
 
+// ==================================================
+// AUTOSAVE
+// ==================================================
+const SAVE_KEY = 'toy-sequencer';
+let saveTimer = null;
+
+function songState() {
+  return {
+    version: 1, tempo, swing, timeSig, masterVol, volumes, distortions,
+    on: { crunch: crunchPending, chanter: chPending, harmonise: hrPending, kevs: krPending },
+    chKey, chScale, chTone, chVol, chOctave,
+    hrVol, hrOctave, hrVoicing,
+    krVoice, krVol, krOctave,
+    sends: { crunch: crunchAuxSend, chanter: chAuxSend, harmonise: hrAuxSend, kevs: krAuxSend },
+    auxParams,
+    banks: Object.fromEntries(Object.entries(BANKS).map(([id, b]) => [id, { current: b.current, slots: b.slots }])),
+  };
+}
+
+function saveNow() {
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  let ok = true;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(songState())); } catch (e) { ok = false; }
+  document.getElementById('saveNote').textContent = ok ? 'Saved in this browser' : 'Not saved: browser storage is off or full';
+}
+
+function queueSave() {
+  if (!saveTimer) saveTimer = setTimeout(saveNow, 400);
+}
+
+// Anything unexpected in storage falls back to the current value
+function loadSong() {
+  let d;
+  try { d = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { return; }
+  if (!d || typeof d !== 'object') return;
+  const obj = v => (v && typeof v === 'object' ? v : {});
+  const num = (v, min, max, def) => (typeof v === 'number' && v >= min && v <= max ? v : def);
+  const int = (v, min, max, def) => (Number.isInteger(v) ? num(v, min, max, def) : def);
+  const pick = (v, list, def) => (list.includes(v) ? v : def);
+  const flag = (v, def) => (typeof v === 'boolean' ? v : def);
+
+  tempo = int(d.tempo, 60, 160, tempo);
+  swing = int(d.swing, 0, 100, swing);
+  timeSig = pick(d.timeSig, Object.keys(TIME_SIGS), timeSig);
+  masterVol = num(d.masterVol, 0, 1, masterVol);
+  CHANNELS.forEach(ch => {
+    volumes[ch] = num(obj(d.volumes)[ch], 0, 1, volumes[ch]);
+    distortions[ch] = flag(obj(d.distortions)[ch], distortions[ch]);
+  });
+  const on = obj(d.on);
+  crunchPending = flag(on.crunch, true);
+  chPending = flag(on.chanter, true);
+  hrPending = flag(on.harmonise, true);
+  krPending = flag(on.kevs, true);
+  chKey = pick(d.chKey, ALL_NOTES, chKey);
+  chScale = pick(d.chScale, Object.keys(SCALES), chScale);
+  chTone = pick(d.chTone, ['bell', 'string', 'flute'], chTone);
+  chVol = num(d.chVol, 0, 1, chVol);
+  chOctave = int(d.chOctave, 2, 6, chOctave);
+  hrVol = num(d.hrVol, 0, 1, hrVol);
+  hrOctave = int(d.hrOctave, 2, 5, hrOctave);
+  hrVoicing = pick(d.hrVoicing, ['close', 'open'], hrVoicing);
+  krVoice = pick(d.krVoice, ['clean', 'dirty', 'filthy'], krVoice);
+  krVol = num(d.krVol, 0, 1, krVol);
+  krOctave = int(d.krOctave, 1, 4, krOctave);
+  const sends = obj(d.sends);
+  const fx = ['none', ...Object.keys(auxParams)];
+  crunchAuxSend = pick(sends.crunch, fx, crunchAuxSend);
+  chAuxSend = pick(sends.chanter, fx, chAuxSend);
+  hrAuxSend = pick(sends.harmonise, fx, hrAuxSend);
+  krAuxSend = pick(sends.kevs, fx, krAuxSend);
+  Object.entries(auxParams).forEach(([name, p]) => {
+    const saved = obj(obj(d.auxParams)[name]);
+    p.wet = num(saved.wet, 0, 1, p.wet);
+    if ('feedback' in p) p.feedback = num(saved.feedback, 0, 0.85, p.feedback);
+  });
+  Object.entries(BANKS).forEach(([id, b]) => {
+    const saved = obj(obj(d.banks)[id]);
+    const maxRow = id === 'harmonise' ? 6 : 7;
+    b.current = int(saved.current, 0, 2, 0);
+    b.slots = b.slots.map((_, i) => {
+      const from = obj(obj(saved.slots)[i]);
+      const to = b.empty();
+      if (id === 'crunch') CHANNELS.forEach(ch => to[ch].forEach((_, s) => { to[ch][s] = obj(from[ch])[s] === true; }));
+      else to.forEach((_, s) => { to[s] = int(from[s], 0, maxRow, -1); });
+      return to;
+    });
+    b.use(b.slots[b.current]);
+  });
+}
+
+// Make every control show the current values
+function syncControls() {
+  const set = (id, v) => { document.getElementById(id).value = v; };
+  const text = (id, v) => { document.getElementById(id).textContent = v; };
+  set('tempoDisplay', tempo);
+  text('swingDisplay', swing + '%');
+  set('timeSigSelect', timeSig);
+  set('masterVolSlider', Math.round(masterVol * 100));
+  set('chKeySelect', chKey);
+  set('chScaleSelect', chScale);
+  set('chVolumeSlider', Math.round(chVol * 100));
+  set('hrVolumeSlider', Math.round(hrVol * 100));
+  set('krVolumeSlider', Math.round(krVol * 100));
+  text('chOctaveDisplay', chOctave);
+  text('hrOctaveDisplay', hrOctave);
+  text('krOctaveDisplay', krOctave);
+  set('crunchAuxSelect', crunchAuxSend);
+  set('chAuxSelect', chAuxSend);
+  set('hrAuxSelect', hrAuxSend);
+  set('krAuxSelect', krAuxSend);
+  chUpdateAuxStatus();
+  chSetTone(chTone);
+  hrSetVoicing(hrVoicing);
+  krSetVoice(krVoice);
+  const knob = (fn, name, slotName, param) => {
+    const v = Math.round(auxParams[slotName][param] * 100);
+    document.querySelector(`#knob${name} input`).value = v;
+    fn(slotName, v, name);
+  };
+  knob(auxKnobWet, 'SlapWet', 'slapback', 'wet');
+  knob(auxKnobWet, 'PsychWet', 'psych', 'wet');
+  knob(auxKnobFb, 'PsychFb', 'psych', 'feedback');
+  knob(auxKnobWet, 'DubWet', 'dub', 'wet');
+  knob(auxKnobFb, 'DubFb', 'dub', 'feedback');
+}
+
 // ---- INIT ----
-buildGrid();
-chBuildGrid();
-hrBuildGrid();
-krBuildGrid();
-updateLed();
-chUpdateStatus();
-hrUpdateStatus();
-krUpdateStatus();
-
-// Init knob positions
-updateKnobRotation('knobLineSlapWet', 50, 100);
-updateKnobRotation('knobLinePsychWet', 40, 100);
-updateKnobRotation('knobLinePsychFb', 45, 85);
-updateKnobRotation('knobLineDubWet', 45, 100);
-updateKnobRotation('knobLineDubFb', 55, 85);
-
-// Init on/off buttons
+loadSong();
+applyPendingOnOff();
 updateOnOffButtons();
+Object.keys(BANKS).forEach(id => { BANKS[id].redraw(); updateBankButtons(id); });
+syncControls();
+updateStatusText();
+setTab('crunch');
+
+// Every edit comes from one of these
+['click', 'input', 'change', 'keydown'].forEach(type => document.addEventListener(type, queueSave));
+window.addEventListener('pagehide', () => { if (saveTimer) saveNow(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && saveTimer) saveNow(); });
+// Some browsers put old form values back after a reload
+window.addEventListener('pageshow', syncControls);
 </script>
 
 </body>
