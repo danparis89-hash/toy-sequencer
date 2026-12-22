@@ -88,23 +88,11 @@
     gap: 24px;
   }
 
-  /* Scanline overlay */
-  body::after {
-    content: '';
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: repeating-linear-gradient(
-      transparent, transparent 2px,
-      rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 4px
-    );
-    pointer-events: none;
-    z-index: 1000;
-  }
-
   /* ========================================
      CRUNCH DRUM MACHINE
      ======================================== */
   .machine {
+    position: relative;
     max-width: 900px;
     width: 100%;
     border: 4px solid var(--panel-border);
@@ -299,17 +287,44 @@
     font-size: 12px;
   }
 
-  .machine select {
+  /* Scanlines belong to the retro panel only */
+  .machine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      transparent, transparent 2px,
+      rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .machine select, .transport select, .harmonise select, .kevs-revenge select {
     font-family: 'Press Start 2P', monospace;
     font-size: 9px;
-    padding: 8px 10px;
-    background: var(--step-off);
+    padding: 8px 26px 8px 10px;
+    background: var(--step-off) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23e0e0ff'/%3E%3C/svg%3E") no-repeat right 9px center;
     color: var(--text);
     border: 3px solid;
     border-color: #555 #222 #222 #555;
     cursor: pointer;
     appearance: none;
     -webkit-appearance: none;
+  }
+  .harmonise select, .kevs-revenge select {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 6px 26px 6px 10px;
+    border: 2px solid var(--hr-border);
+    background-color: var(--hr-step-off);
+    color: var(--hr-text);
+  }
+  .kevs-revenge select {
+    font-family: 'Share Tech Mono', monospace;
+    border-color: var(--kr-border);
+    background-color: var(--kr-step-off);
+    color: var(--kr-text);
   }
 
   .sequencer { padding: 16px 20px 20px; }
@@ -1568,16 +1583,16 @@
 
   /* LED indicator */
   .stomp-led {
-    width: 8px;
-    height: 8px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.6);
     margin: 8px auto 4px;
     opacity: 0.15;
     transition: opacity 0.1s;
   }
-  .stomp-led.lit {
-    opacity: 1;
-  }
+  .stomp-led.on { opacity: 0.75; }
+  .stomp-led.lit { opacity: 1; transform: scale(1.6); }
 
   /* Knob area */
   .pedal-knobs {
@@ -1792,7 +1807,79 @@
     color: var(--text-dim);
     text-align: center;
   }
-  .tabs, .pager { display: none; }
+  .tabs, .pager, .sound-btn { display: none; }
+  .transport { gap: 12px; }
+  .song-row { align-items: flex-end; }
+  .song-row select, .song-row .tempo-btn, .master-vol input { height: 30px; }
+  .song-row select { padding-top: 0; padding-bottom: 0; }
+  .kr-controls .kr-btn { padding-left: 9px; padding-right: 9px; }
+  .master-vol { margin-left: auto; }
+
+  /* Controls: on/off, bank, sound, volume, octave, aux, clear */
+  .fold { display: contents; }
+  .clear-btn { margin-left: auto; }
+  .controls, .ch-controls, .hr-controls, .kr-controls { align-items: flex-end; gap: 12px 16px; }
+  .ch-bank-btns, .bank-btns, .hr-bank-btns, .kr-bank-btns { margin-right: 6px; }
+
+  /* Beats: every other beat is shaded, and a line marks bar 2 */
+  .step.alt:not(.active) { background-color: #2b2b52; }
+  .ch-cell.alt:not(.on) { background-color: #dcd2c5; }
+  .hr-cell.alt:not(.on) { background-color: #3a1f63; }
+  .kr-cell.alt:not(.on) { background-color: #4d1717; }
+  .step.alt:not(.active):hover, .ch-cell.alt:not(.on):hover, .hr-cell.alt:not(.on):hover, .kr-cell.alt:not(.on):hover { filter: brightness(1.15); }
+  .bar-start { margin-left: 10px; }
+  .bar-start[aria-pressed]::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    background: currentColor;
+    pointer-events: none;
+  }
+  .ch-cell { color: var(--ch-accent); }
+  .hr-cell { color: var(--hr-yellow); }
+  .kr-cell { color: var(--kr-accent); }
+
+  /* Instrument switched off: everything but its on/off and bank buttons fades */
+  .header, .sequencer, .footer, .ch-header, .ch-grid-wrap, .ch-footer, .hr-header, .hr-grid-wrap, .hr-footer,
+  .kr-header, .kr-grid-wrap, .kr-footer, .fold > *, .pedal-top, .pedal-knobs { transition: opacity 0.2s; }
+  .is-off:not(.pedal) > *:not(.controls):not(.ch-controls):not(.hr-controls):not(.kr-controls),
+  .is-off .fold > * { opacity: 0.35; }
+  .pedal.is-off > .pedal-top, .pedal.is-off > .pedal-knobs { opacity: 0.5; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    z-index: 950;
+    display: none;
+    align-items: center;
+    gap: 14px;
+    max-width: calc(100vw - 20px);
+    padding: 10px 12px 10px 18px;
+    background: #f4f4ff;
+    color: #12122a;
+    border-radius: 8px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .toast.show { display: flex; }
+  .toast button {
+    font: inherit;
+    font-weight: 700;
+    min-height: 36px;
+    padding: 0 16px;
+    background: #12122a;
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
 
   /* Grid cells are real buttons */
   .step, .ch-cell, .hr-cell, .kr-cell { padding: 0; font: inherit; appearance: none; -webkit-appearance: none; border-radius: 0; touch-action: manipulation; }
@@ -1816,12 +1903,14 @@
     .transport-row { gap: 6px; justify-content: space-between; }
     .btn.play-btn, .btn.stop-btn, .btn.rec-btn { padding: 0 6px; min-height: 36px; font-size: 8px; letter-spacing: 0; }
     .transport .control-row { gap: 4px; }
-    .transport .tempo-btn { width: 28px; height: 36px; }
+    .transport-row:not(.song-row) .tempo-btn { width: 28px; height: 36px; }
     .transport .tempo-display { width: 44px; min-width: 44px; font-size: 12px; }
-    .transport .control-group label, .save-note { display: none; }
+    .transport .control-row label, .save-note { display: none; }
     .transport input[type="range"] { width: 100%; }
+    .song-row { display: none; justify-content: flex-start; gap: 10px; }
+    body.song-open .song-row { display: flex; }
+    body.song-open .transport { gap: 12px; }
     .master-vol { flex: 1 1 100%; }
-    .master-vol input { flex: 1; }
     .key-hint { display: none; }
 
     /* One instrument at a time */
@@ -1836,18 +1925,30 @@
       border: 2px solid var(--panel-border);
       cursor: pointer;
     }
-    .tabs button[aria-pressed="true"] { background: var(--accent); color: #000; border-color: var(--accent); }
+    .tabs button[aria-pressed="true"], .tabs button[aria-expanded="true"] { background: var(--accent); color: #000; border-color: var(--accent); }
     body:not([data-tab="crunch"]) > .machine,
     body:not([data-tab="chanter"]) > .chanter,
     body:not([data-tab="harmonise"]) > .harmonise,
     body:not([data-tab="kevs"]) > .kevs-revenge,
     body:not([data-tab="fx"]) > .aux-rack { display: none; }
 
+    /* Get to the grid quickly: names small, sound settings folded away */
     .title { font-size: 11px; }
-    .controls { gap: 12px; }
+    .ch-title, .kr-title, .hr-title { font-size: 20px; }
+    .header, .ch-header, .hr-header, .kr-header { padding: 8px 12px; }
+    .led-display, .ch-status, .hr-status, .kr-status,
+    .footer, .ch-footer, .hr-footer > span, .kr-footer { display: none; }
+    .sound-btn { display: block; margin-left: auto; }
+    .sound-btn::after { content: ' \25BE'; }
+    .sound-btn[aria-expanded="true"]::after { content: ' \25B4'; }
+    .fold { display: none; flex: 1 1 100%; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+    .fold.open { display: flex; }
+    .bar-start { margin-left: 0; }
+    .bar-start[aria-pressed]::before { display: none; }
     .bank-btn, .ch-bank-btn, .hr-bank-btn, .kr-bank-btn { min-width: 36px; min-height: 36px; }
-    .onoff-btn, .ch-btn, .hr-btn, .kr-btn, .ch-tone-btn { min-height: 36px; }
-    .machine .tempo-btn { width: 36px; height: 36px; }
+    .onoff-btn, .btn.sound-btn, .btn.clear-btn, .ch-btn, .hr-btn, .kr-btn, .ch-tone-btn { min-height: 36px; }
+    .song-row .tempo-btn, .song-row select { height: 36px; }
+    .song-row .tempo-btn { width: 36px; }
 
     /* Drums: controls above, steps wrapped over two lines */
     .sequencer { padding: 12px 10px 16px; }
@@ -1883,7 +1984,7 @@
     [data-page="3"] [data-pg]:not([data-pg="3"]),
     [data-page="4"] [data-pg]:not([data-pg="4"]),
     [data-page="5"] [data-pg]:not([data-pg="5"]) { display: none; }
-    .ch-controls, .hr-controls, .kr-controls { padding: 12px; gap: 12px; }
+    .controls, .ch-controls, .hr-controls, .kr-controls { padding: 8px 12px; gap: 12px; }
     .ch-grid-wrap, .hr-grid-wrap, .kr-grid-wrap { padding: 12px 10px 16px; }
     .ch-cell, .hr-cell, .kr-cell { height: 34px; }
     .ch-row { margin-bottom: 2px; }
@@ -1913,33 +2014,32 @@
         onclick="this.select()" />
       <button class="btn tempo-btn" onclick="changeTempo(1)" aria-label="Faster">+</button>
     </div>
-    <div class="control-row control-group master-vol" style="flex-direction:row;">
-      <label for="masterVolSlider">VOLUME</label>
-      <input type="range" id="masterVolSlider" min="0" max="100" value="80" aria-label="Master volume" oninput="setMasterVol(this.value/100)" />
-    </div>
     <span class="save-note" id="saveNote"></span>
   </div>
-  <div class="tabs" id="tabs" role="group" aria-label="Instrument">
-    <button data-tab="crunch" onclick="setTab('crunch')">Drums</button>
-    <button data-tab="chanter" onclick="setTab('chanter')">Melody</button>
-    <button data-tab="harmonise" onclick="setTab('harmonise')">Chords</button>
-    <button data-tab="kevs" onclick="setTab('kevs')">Bass</button>
-    <button data-tab="fx" onclick="setTab('fx')">FX</button>
-  </div>
-</div>
-
-<!-- ================================
-     CRUNCH DRUM MACHINE
-     ================================ -->
-<div class="machine">
-  <div class="header">
-    <div class="title"><span>CRUNCH</span> DRUM MACHINE</div>
-    <div class="led-display" id="ledDisplay">READY ▶ PRESS PLAY</div>
-  </div>
-
-  <div class="controls">
-    <div style="display:flex;gap:10px;align-items:center;">
-      <button class="onoff-btn onoff-on" id="onoff-crunch" onclick="toggleInstrument('crunch')">ON</button>
+  <div class="transport-row song-row" id="songRow" role="group" aria-label="Song settings">
+    <div class="control-group">
+      <label for="chKeySelect">Key</label>
+      <select id="chKeySelect" onchange="chChangeKey(this.value)">
+        <option value="C">C</option><option value="C#">C♯</option>
+        <option value="D">D</option><option value="D#">D♯</option>
+        <option value="E">E</option><option value="F">F</option>
+        <option value="F#">F♯</option><option value="G">G</option>
+        <option value="G#">G♯</option><option value="A">A</option>
+        <option value="A#">A♯</option><option value="B">B</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="chScaleSelect">Scale</label>
+      <select id="chScaleSelect" onchange="chChangeScale(this.value)">
+        <option value="Major">Major</option>
+        <option value="Minor">Minor</option>
+        <option value="Dorian">Dorian</option>
+        <option value="Mixolydian">Mixolydian</option>
+        <option value="Pentatonic">Pentatonic</option>
+        <option value="Blues">Blues</option>
+        <option value="Phrygian">Phrygian</option>
+        <option value="Harmonic Min">Harmonic Min</option>
+      </select>
     </div>
     <div class="control-group">
       <label for="timeSigSelect">Time Signature</label>
@@ -1959,21 +2059,50 @@
         <button class="btn tempo-btn" onclick="changeSwing(5)" aria-label="More swing">+</button>
       </div>
     </div>
-    <button class="btn" onclick="clearInst('crunch')">CLEAR</button>
+    <div class="control-group master-vol">
+      <label for="masterVolSlider">Volume</label>
+      <input type="range" id="masterVolSlider" min="0" max="100" value="80" aria-label="Master volume" oninput="setMasterVol(this.value/100)" />
+    </div>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="Instrument">
+    <button data-tab="crunch" onclick="setTab('crunch')">Drums</button>
+    <button data-tab="chanter" onclick="setTab('chanter')">Melody</button>
+    <button data-tab="harmonise" onclick="setTab('harmonise')">Chords</button>
+    <button data-tab="kevs" onclick="setTab('kevs')">Bass</button>
+    <button data-tab="fx" onclick="setTab('fx')">FX</button>
+    <button id="songBtn" aria-expanded="false" aria-controls="songRow" onclick="toggleSong()">Song</button>
+  </div>
+</div>
+
+<!-- ================================
+     CRUNCH DRUM MACHINE
+     ================================ -->
+<div class="machine">
+  <div class="header">
+    <div class="title"><span>CRUNCH</span> DRUM MACHINE</div>
+    <div class="led-display" id="ledDisplay">READY ▶ PRESS PLAY</div>
+  </div>
+
+  <div class="controls">
+    <button class="onoff-btn onoff-on" id="onoff-crunch" onclick="toggleInstrument('crunch')">ON</button>
     <div class="bank-btns">
       <span class="bank-label">Bank</span>
       <button class="bank-btn bank-active" id="crunchBank1" onclick="switchBank('crunch',0)" aria-label="Bank 1">1</button>
       <button class="bank-btn" id="crunchBank2" onclick="switchBank('crunch',1)" aria-label="Bank 2">2</button>
       <button class="bank-btn" id="crunchBank3" onclick="switchBank('crunch',2)" aria-label="Bank 3">3</button>
     </div>
+    <button class="btn sound-btn" aria-expanded="false" onclick="toggleFold(this)">SOUND</button>
+    <div class="fold">
     <div class="control-group">
       <label>Aux Send</label>
-      <select id="crunchAuxSelect" aria-label="Aux send" onchange="crunchAuxSend=this.value" style="font-family:'Press Start 2P',monospace;font-size:9px;padding:6px 8px;background:var(--step-off);color:var(--text);border:3px solid;border-color:#555 #222 #222 #555;cursor:pointer;appearance:none;-webkit-appearance:none;">
+      <select id="crunchAuxSelect" aria-label="Aux send" onchange="crunchAuxSend=this.value">
         <option value="none">OFF</option>
         <option value="slapback">SLAPBACK</option>
         <option value="psych">GROOVY PSYCH</option>
         <option value="dub">DUB TIME</option>
       </select>
+    </div>
+    <button class="btn clear-btn" onclick="clearInst('crunch')">CLEAR</button>
     </div>
   </div>
 
@@ -2005,32 +2134,15 @@
   </div>
 
   <div class="ch-controls">
-    <div class="ch-ctrl-group">
-      <span class="ch-label">Key</span>
-      <select class="ch-select" id="chKeySelect" aria-label="Key" onchange="chChangeKey(this.value)">
-        <option value="C">C</option><option value="C#">C♯</option>
-        <option value="D">D</option><option value="D#">D♯</option>
-        <option value="E">E</option><option value="F">F</option>
-        <option value="F#">F♯</option><option value="G">G</option>
-        <option value="G#">G♯</option><option value="A">A</option>
-        <option value="A#">A♯</option><option value="B">B</option>
-      </select>
+    <button class="onoff-btn onoff-on" id="onoff-chanter" onclick="toggleInstrument('chanter')">ON</button>
+    <div class="ch-bank-btns">
+      <span class="bank-label">Bank</span>
+      <button class="ch-bank-btn ch-bank-active" id="chBank1" onclick="switchBank('chanter',0)" aria-label="Bank 1">1</button>
+      <button class="ch-bank-btn" id="chBank2" onclick="switchBank('chanter',1)" aria-label="Bank 2">2</button>
+      <button class="ch-bank-btn" id="chBank3" onclick="switchBank('chanter',2)" aria-label="Bank 3">3</button>
     </div>
-
-    <div class="ch-ctrl-group">
-      <span class="ch-label">Scale</span>
-      <select class="ch-select" id="chScaleSelect" aria-label="Scale" onchange="chChangeScale(this.value)">
-        <option value="Major">Major</option>
-        <option value="Minor">Minor</option>
-        <option value="Dorian">Dorian</option>
-        <option value="Mixolydian">Mixolydian</option>
-        <option value="Pentatonic">Pentatonic</option>
-        <option value="Blues">Blues</option>
-        <option value="Phrygian">Phrygian</option>
-        <option value="Harmonic Min">Harmonic Min</option>
-      </select>
-    </div>
-
+    <button class="ch-btn sound-btn" aria-expanded="false" onclick="toggleFold(this)">Sound</button>
+    <div class="fold">
     <div class="ch-ctrl-group">
       <span class="ch-label">Tone</span>
       <div class="ch-tone-btns" id="chToneBtns">
@@ -2039,13 +2151,11 @@
         <button class="ch-tone-btn" data-tone="flute" onclick="chSetTone('flute')">Flute</button>
       </div>
     </div>
-
     <div class="ch-ctrl-group">
       <span class="ch-label">Volume</span>
       <input type="range" class="ch-vol-slider" id="chVolumeSlider" aria-label="Volume" min="0" max="100" value="70"
         oninput="chVol=this.value/100" />
     </div>
-
     <div class="ch-ctrl-group">
       <span class="ch-label">Octave</span>
       <div style="display:flex;gap:6px;align-items:center;">
@@ -2054,7 +2164,6 @@
         <button class="ch-btn" onclick="chChangeOctave(1)" aria-label="Octave up">+</button>
       </div>
     </div>
-
     <div class="ch-ctrl-group">
       <span class="ch-label">Aux Send</span>
       <select class="ch-select" id="chAuxSelect" aria-label="Aux send" onchange="chAuxSend=this.value;chUpdateAuxStatus()">
@@ -2064,15 +2173,8 @@
         <option value="dub">Dub Time</option>
       </select>
     </div>
-
-    <button class="ch-btn" onclick="clearInst('chanter')" style="align-self:flex-end;">Clear</button>
-    <div class="ch-bank-btns" style="align-self:flex-end;">
-      <span class="bank-label">Bank</span>
-      <button class="ch-bank-btn ch-bank-active" id="chBank1" onclick="switchBank('chanter',0)" aria-label="Bank 1">1</button>
-      <button class="ch-bank-btn" id="chBank2" onclick="switchBank('chanter',1)" aria-label="Bank 2">2</button>
-      <button class="ch-bank-btn" id="chBank3" onclick="switchBank('chanter',2)" aria-label="Bank 3">3</button>
+    <button class="ch-btn clear-btn" onclick="clearInst('chanter')">Clear</button>
     </div>
-    <button class="onoff-btn onoff-on" id="onoff-chanter" onclick="toggleInstrument('chanter')" style="align-self:flex-end;">ON</button>
   </div>
 
   <div class="ch-grid-wrap">
@@ -2083,7 +2185,7 @@
   </div>
 
   <div class="ch-footer">
-    <span>sequencer · one voice · key-aware · synced to Crunch</span>
+    <span>sequencer · one voice · follows the song key · synced to Crunch</span>
     <span id="chAuxStatus">aux off</span>
   </div>
 </div>
@@ -2098,12 +2200,15 @@
   </div>
 
   <div class="hr-controls">
-    <div class="hr-ctrl-group">
-      <span class="hr-label">Volume</span>
-      <input type="range" class="hr-vol-slider" id="hrVolumeSlider" aria-label="Volume" min="0" max="100" value="60"
-        oninput="hrVol=this.value/100" />
+    <button class="onoff-btn onoff-on" id="onoff-harmonise" onclick="toggleInstrument('harmonise')">ON</button>
+    <div class="hr-bank-btns">
+      <span class="bank-label">Bank</span>
+      <button class="hr-bank-btn hr-bank-active" id="hrBank1" onclick="switchBank('harmonise',0)" aria-label="Bank 1">1</button>
+      <button class="hr-bank-btn" id="hrBank2" onclick="switchBank('harmonise',1)" aria-label="Bank 2">2</button>
+      <button class="hr-bank-btn" id="hrBank3" onclick="switchBank('harmonise',2)" aria-label="Bank 3">3</button>
     </div>
-
+    <button class="hr-btn sound-btn" aria-expanded="false" onclick="toggleFold(this)">Sound</button>
+    <div class="fold">
     <div class="hr-ctrl-group">
       <span class="hr-label">Voicing</span>
       <div style="display:flex;gap:4px;">
@@ -2111,7 +2216,11 @@
         <button class="hr-btn" id="hrVoicingOpen" onclick="hrSetVoicing('open')">Open</button>
       </div>
     </div>
-
+    <div class="hr-ctrl-group">
+      <span class="hr-label">Volume</span>
+      <input type="range" class="hr-vol-slider" id="hrVolumeSlider" aria-label="Volume" min="0" max="100" value="60"
+        oninput="hrVol=this.value/100" />
+    </div>
     <div class="hr-ctrl-group">
       <span class="hr-label">Octave</span>
       <div style="display:flex;gap:4px;align-items:center;">
@@ -2120,24 +2229,16 @@
         <button class="hr-btn" onclick="hrChangeOctave(1)" aria-label="Octave up">+</button>
       </div>
     </div>
-
-    <button class="hr-btn" onclick="clearInst('harmonise')">Clear</button>
-    <div class="hr-bank-btns">
-      <span class="bank-label">Bank</span>
-      <button class="hr-bank-btn hr-bank-active" id="hrBank1" onclick="switchBank('harmonise',0)" aria-label="Bank 1">1</button>
-      <button class="hr-bank-btn" id="hrBank2" onclick="switchBank('harmonise',1)" aria-label="Bank 2">2</button>
-      <button class="hr-bank-btn" id="hrBank3" onclick="switchBank('harmonise',2)" aria-label="Bank 3">3</button>
-    </div>
-    <button class="onoff-btn onoff-on" id="onoff-harmonise" onclick="toggleInstrument('harmonise')">ON</button>
-
     <div class="hr-ctrl-group">
       <span class="hr-label">Aux Send</span>
-      <select id="hrAuxSelect" aria-label="Aux send" onchange="hrAuxSend=this.value" style="font-family:'Space Mono',monospace;font-size:11px;padding:5px 10px;border:2px solid var(--hr-border);background:var(--hr-step-off);color:var(--hr-text);cursor:pointer;appearance:none;-webkit-appearance:none;">
+      <select id="hrAuxSelect" aria-label="Aux send" onchange="hrAuxSend=this.value">
         <option value="none">OFF</option>
         <option value="slapback">SLAPBACK</option>
         <option value="psych">GROOVY PSYCH</option>
         <option value="dub">DUB TIME</option>
       </select>
+    </div>
+    <button class="hr-btn clear-btn" onclick="clearInst('harmonise')">Clear</button>
     </div>
   </div>
 
@@ -2149,7 +2250,7 @@
   </div>
 
   <div class="hr-footer">
-    <span>sequencer · chords from Chanter key · synced to Crunch</span>
+    <span>sequencer · chords follow the song key · synced to Crunch</span>
     <div class="hr-legend">
       <div class="hr-legend-item"><div class="hr-legend-swatch" style="background:var(--hr-accent)"></div><span>Major</span></div>
       <div class="hr-legend-item"><div class="hr-legend-swatch" style="background:var(--hr-hot)"></div><span>Minor</span></div>
@@ -2171,6 +2272,15 @@
   </div>
 
   <div class="kr-controls">
+    <button class="onoff-btn onoff-on" id="onoff-kevs" onclick="toggleInstrument('kevs')">ON</button>
+    <div class="kr-bank-btns">
+      <span class="bank-label">Bank</span>
+      <button class="kr-bank-btn kr-bank-active" id="krBank1" onclick="switchBank('kevs',0)" aria-label="Bank 1">1</button>
+      <button class="kr-bank-btn" id="krBank2" onclick="switchBank('kevs',1)" aria-label="Bank 2">2</button>
+      <button class="kr-bank-btn" id="krBank3" onclick="switchBank('kevs',2)" aria-label="Bank 3">3</button>
+    </div>
+    <button class="kr-btn sound-btn" aria-expanded="false" onclick="toggleFold(this)">Sound</button>
+    <div class="fold">
     <div class="kr-ctrl-group">
       <span class="kr-clabel">Voice</span>
       <div class="kr-voice-btns">
@@ -2179,13 +2289,11 @@
         <button class="kr-btn" id="krVoiceFilthy" onclick="krSetVoice('filthy')">Filthy</button>
       </div>
     </div>
-
     <div class="kr-ctrl-group">
       <span class="kr-clabel">Volume</span>
       <input type="range" class="kr-vol-slider" id="krVolumeSlider" aria-label="Volume" min="0" max="100" value="70"
         oninput="krVol=this.value/100" />
     </div>
-
     <div class="kr-ctrl-group">
       <span class="kr-clabel">Octave</span>
       <div style="display:flex;gap:4px;align-items:center;">
@@ -2194,24 +2302,16 @@
         <button class="kr-btn" onclick="krChangeOctave(1)" aria-label="Octave up">+</button>
       </div>
     </div>
-
-    <button class="kr-btn" onclick="clearInst('kevs')">Clear</button>
-    <div class="kr-bank-btns">
-      <span class="bank-label">Bank</span>
-      <button class="kr-bank-btn kr-bank-active" id="krBank1" onclick="switchBank('kevs',0)" aria-label="Bank 1">1</button>
-      <button class="kr-bank-btn" id="krBank2" onclick="switchBank('kevs',1)" aria-label="Bank 2">2</button>
-      <button class="kr-bank-btn" id="krBank3" onclick="switchBank('kevs',2)" aria-label="Bank 3">3</button>
-    </div>
-    <button class="onoff-btn onoff-on" id="onoff-kevs" onclick="toggleInstrument('kevs')">ON</button>
-
     <div class="kr-ctrl-group">
       <span class="kr-clabel">Aux Send</span>
-      <select id="krAuxSelect" aria-label="Aux send" onchange="krAuxSend=this.value" style="font-family:'Share Tech Mono',monospace;font-size:11px;padding:5px 10px;border:2px solid var(--kr-border);background:var(--kr-step-off);color:var(--kr-text);cursor:pointer;appearance:none;-webkit-appearance:none;">
+      <select id="krAuxSelect" aria-label="Aux send" onchange="krAuxSend=this.value">
         <option value="none">OFF</option>
         <option value="slapback">SLAPBACK</option>
         <option value="psych">GROOVY PSYCH</option>
         <option value="dub">DUB TIME</option>
       </select>
+    </div>
+    <button class="kr-btn clear-btn" onclick="clearInst('kevs')">Clear</button>
     </div>
   </div>
 
@@ -2223,7 +2323,7 @@
   </div>
 
   <div class="kr-footer">
-    <span>sequencer · bass · notes from Chanter key · synced to Crunch</span>
+    <span>sequencer · bass · notes follow the song key · synced to Crunch</span>
     <span>▌▌▌ kev's revenge v1.0 ▌▌▌</span>
   </div>
 </div>
@@ -2253,7 +2353,7 @@
           <div class="knob-val" id="auxValSlapback">50</div>
         </div>
       </div>
-      <div class="pedal-stomp"><div class="stomp-btn"></div></div>
+      <div class="pedal-stomp"><button class="stomp-btn" id="stomp-slapback" aria-label="Slapback effect on" onclick="togglePedal('slapback')"></button></div>
       <div class="pedal-jacks"><div class="pedal-jack"></div><div class="pedal-jack"></div></div>
     </div>
 
@@ -2283,7 +2383,7 @@
           <div class="knob-val" id="auxFbValPsych">45</div>
         </div>
       </div>
-      <div class="pedal-stomp"><div class="stomp-btn"></div></div>
+      <div class="pedal-stomp"><button class="stomp-btn" id="stomp-psych" aria-label="Groovy Psych effect on" onclick="togglePedal('psych')"></button></div>
       <div class="pedal-jacks"><div class="pedal-jack"></div><div class="pedal-jack"></div></div>
     </div>
 
@@ -2313,12 +2413,14 @@
           <div class="knob-val" id="auxFbValDub">55</div>
         </div>
       </div>
-      <div class="pedal-stomp"><div class="stomp-btn"></div></div>
+      <div class="pedal-stomp"><button class="stomp-btn" id="stomp-dub" aria-label="Dub Time effect on" onclick="togglePedal('dub')"></button></div>
       <div class="pedal-jacks"><div class="pedal-jack"></div><div class="pedal-jack"></div></div>
     </div>
 
   </div>
 </div>
+
+<div class="toast" id="toast" role="status"></div>
 
 <p class="key-hint">Space: play / pause · Esc: stop · ↑ ↓: tempo · In a grid: arrow keys move, Enter switches a step on or off</p>
 
@@ -2369,6 +2471,13 @@ function applyPendingOnOff() {
   updateOnOffButtons();
 }
 
+const PANELS = {
+  crunch: () => document.querySelector('.machine'),
+  chanter: () => document.querySelector('.chanter'),
+  harmonise: () => document.querySelector('.harmonise'),
+  kevs: () => document.querySelector('.kevs-revenge'),
+};
+
 function updateOnOffButtons() {
   const map = [
     ['crunch', crunchPending, crunchActive],
@@ -2379,6 +2488,7 @@ function updateOnOffButtons() {
   map.forEach(([id, pending, active]) => {
     const btn = document.getElementById('onoff-' + id);
     if (!btn) return;
+    PANELS[id]().classList.toggle('is-off', !active);
     btn.setAttribute('aria-pressed', pending);
     btn.setAttribute('aria-label', 'Instrument on');
     if (pending && active) {
@@ -2461,9 +2571,9 @@ let auxBuses = {};
 let auxInited = false;
 
 const auxParams = {
-  slapback: { wet: 0.5 },
-  psych: { wet: 0.4, feedback: 0.45 },
-  dub: { wet: 0.45, feedback: 0.55 }
+  slapback: { on: true, wet: 0.5 },
+  psych: { on: true, wet: 0.4, feedback: 0.45 },
+  dub: { on: true, wet: 0.45, feedback: 0.55 }
 };
 
 function initAuxBuses() {
@@ -2474,7 +2584,7 @@ function initAuxBuses() {
   // --- SLAPBACK: single short delay, no feedback ---
   {
     const input = ctx.createGain();
-    input.gain.value = 1;
+    input.gain.value = auxParams.slapback.on ? 1 : 0;
     const delay = ctx.createDelay(1);
     delay.delayTime.value = 0.06;
     const wet = ctx.createGain();
@@ -2490,7 +2600,7 @@ function initAuxBuses() {
   // --- GROOVY PSYCH: warm feedback delay with filtering ---
   {
     const input = ctx.createGain();
-    input.gain.value = 1;
+    input.gain.value = auxParams.psych.on ? 1 : 0;
     const delay = ctx.createDelay(2);
     delay.delayTime.value = 0.34;
     const feedback = ctx.createGain();
@@ -2515,7 +2625,7 @@ function initAuxBuses() {
   // --- DUB TIME: modulated random delay with feedback ---
   {
     const input = ctx.createGain();
-    input.gain.value = 1;
+    input.gain.value = auxParams.dub.on ? 1 : 0;
     const delay = ctx.createDelay(2);
     delay.delayTime.value = 0.5;
     const feedback = ctx.createGain();
@@ -2565,6 +2675,22 @@ function getAuxInput(slotName) {
   return auxBuses[slotName].input;
 }
 
+// Footswitch: stops feeding the effect, so echoes already sounding still ring out
+function togglePedal(name) {
+  auxParams[name].on = !auxParams[name].on;
+  if (auxBuses[name]) auxBuses[name].input.gain.setTargetAtTime(auxParams[name].on ? 1 : 0, audioCtx.currentTime, 0.01);
+  showPedal(name);
+}
+
+function showPedal(name) {
+  const on = auxParams[name].on;
+  const btn = document.getElementById('stomp-' + name);
+  btn.setAttribute('aria-pressed', on);
+  const pedal = btn.closest('.pedal');
+  pedal.classList.toggle('is-off', !on);
+  pedal.querySelector('.stomp-led').classList.toggle('on', on);
+}
+
 function auxSetWet(slot, val) {
   const v = val / 100;
   auxParams[slot].wet = v;
@@ -2603,7 +2729,7 @@ function auxKnobFb(slot, val, knobId) {
 
 // Flash LED when signal is sent
 function auxFlash(slotName) {
-  if (slotName === 'none') return;
+  if (slotName === 'none' || !auxParams[slotName].on) return;
   const idMap = { slapback: 'Slapback', psych: 'Psych', dub: 'Dub' };
   const el = document.getElementById('auxInd' + idMap[slotName]);
   if (!el) return;
@@ -2854,7 +2980,7 @@ function buildGrid() {
     const rowCells = [];
     for (let s = 0; s < steps; s++) {
       const step = document.createElement('button');
-      step.className = 'step' + (s % sigInfo.subdiv === 0 ? ' beat' : '');
+      step.className = 'step' + (s % sigInfo.subdiv === 0 ? ' beat' : '') + (Math.floor(s / sigInfo.subdiv) % 2 ? ' alt' : '');
       step.dataset.step = s;
       setCell(step, pattern[ch][s], 'active');
       step.setAttribute('aria-label', `${CHANNEL_NAMES[ch]}, step ${s + 1}`);
@@ -2950,9 +3076,19 @@ function setPage(p) {
   });
 }
 
+// Phones only: fold the sound and song settings away
+function toggleFold(btn) {
+  const open = btn.nextElementSibling.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+}
+function toggleSong() {
+  const open = document.body.classList.toggle('song-open');
+  document.getElementById('songBtn').setAttribute('aria-expanded', open);
+}
+
 function setTab(tab) {
   document.body.dataset.tab = tab;
-  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
+  document.querySelectorAll('#tabs [data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
 }
 
 // Melody, chords and bass share one grid: a pattern holds one row number per step, -1 = empty
@@ -2975,7 +3111,12 @@ function buildRoll(id) {
   const make = (tag, cls, parent, step) => {
     const d = document.createElement(tag);
     d.className = cls;
-    if (step !== undefined) { d.dataset.step = step; d.dataset.pg = pageOf(step); }
+    if (step !== undefined) {
+      d.dataset.step = step;
+      d.dataset.pg = pageOf(step);
+      if (Math.floor(step % sig.total / sig.subdiv) % 2) d.classList.add('alt');
+      if (step > 0 && step % sig.total === 0) d.classList.add('bar-start');
+    }
     parent.appendChild(d);
     return d;
   };
@@ -3602,11 +3743,36 @@ function updateBankButtons(id) {
   });
 }
 
+const INST_NAMES = { crunch: 'Drums', chanter: 'Melody', harmonise: 'Chords', kevs: 'Bass' };
+
 function clearInst(id) {
   const b = BANKS[id];
-  b.slots[b.current] = b.empty();
-  b.use(b.slots[b.current]);
-  b.redraw();
+  const bank = b.current;
+  const old = b.slots[bank];
+  const empty = b.empty();
+  if (JSON.stringify(old) === JSON.stringify(empty)) return;
+  const put = p => {
+    b.slots[bank] = p;
+    if (b.current === bank) { b.use(p); b.redraw(); }
+    queueSave();
+  };
+  put(empty);
+  showToast(`${INST_NAMES[id]} bank ${bank + 1} cleared`, 'Undo', () => put(old));
+}
+
+let toastTimer = null;
+function showToast(message, action, run) {
+  const toast = document.getElementById('toast');
+  const hide = () => { clearTimeout(toastTimer); toast.classList.remove('show'); toast.textContent = ''; };
+  hide();
+  const text = document.createElement('span');
+  text.textContent = message;
+  const btn = document.createElement('button');
+  btn.textContent = action;
+  btn.onclick = () => { run(); hide(); };
+  toast.append(text, btn);
+  toast.classList.add('show');
+  toastTimer = setTimeout(hide, 8000);
 }
 
 // ==================================================
@@ -3683,8 +3849,24 @@ function catchUp() {
 
 function drawLoop() {
   if (!playing) return;
-  if (catchUp()) drawPosition();
+  if (catchUp()) { drawPosition(); flashNotes(); }
   requestAnimationFrame(drawLoop);
+}
+
+// Pop the cells that are sounding
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+function flashNotes() {
+  if (calm.matches) return;
+  const hit = [];
+  if (crunchActive) hit.push(...document.querySelectorAll('.step.active.current'));
+  [['chanter', chActive], ['harmonise', hrActive], ['kevs', krActive]].forEach(([id, on]) => {
+    const row = ROLLS[id].pattern()[slot(chCurrentStep)];
+    if (on && row >= 0) hit.push(ROLLS[id].cells[row][chCurrentStep]);
+  });
+  hit.forEach(cell => cell.animate([
+    { transform: 'scale(1.35)', filter: 'brightness(1.9)', zIndex: 3 },
+    { transform: 'scale(1)', filter: 'brightness(1)', zIndex: 3 },
+  ], { duration: 220, easing: 'ease-out' }));
 }
 
 function drawPosition() {
@@ -3978,6 +4160,7 @@ function loadSong() {
   krAuxSend = pick(sends.kevs, fx, krAuxSend);
   Object.entries(auxParams).forEach(([name, p]) => {
     const saved = obj(obj(d.auxParams)[name]);
+    p.on = flag(saved.on, p.on);
     p.wet = num(saved.wet, 0, 1, p.wet);
     if ('feedback' in p) p.feedback = num(saved.feedback, 0, 0.85, p.feedback);
   });
@@ -4020,6 +4203,7 @@ function syncControls() {
   chSetTone(chTone);
   hrSetVoicing(hrVoicing);
   krSetVoice(krVoice);
+  Object.keys(auxParams).forEach(showPedal);
   const knob = (fn, name, slotName, param) => {
     const v = Math.round(auxParams[slotName][param] * 100);
     document.querySelector(`#knob${name} input`).value = v;
